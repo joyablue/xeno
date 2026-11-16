@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>녹화 중</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fx vig" aria-hidden="true"></div>
+<div class="fx hud" aria-hidden="true">
+  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+  <div class="tl"><span class="dot"></span><span class="rec">REC</span><span id="elapsed">00:00:00</span></div>
+  <div class="tr" id="channel">CH 03 LOVE</div>
+  <div class="bl" id="clock">2026.11.07 00:00:00</div>
+  <div class="br">PLAY &#9654; SP</div>
+</div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="성인 확인">
+  <div class="gate-bars" aria-hidden="true"></div>
+  <span class="osd l" aria-hidden="true">&#9654; PLAY</span>
+  <span class="osd r" aria-hidden="true">AV-1</span>
+
+  <div class="gate-box" id="gate-load">
+    <p class="stand"><span class="dot"></span>PLEASE STAND BY</p>
+    <div class="meter" aria-hidden="true"><i id="gate-bar"></i></div>
+    <p class="pct" id="gate-pct" role="status">LOADING 0%</p>
+  </div>
+
+  <div class="gate-box" id="gate-ask" hidden>
+    <div class="gate-head">
+      <div class="badge" aria-hidden="true">19+</div>
+      <p class="gate-note">성인이 아닐 경우<br>책임지지 않습니다.</p>
+    </div>
+    <p class="gate-title" id="gate-title">
+      <span>이 페이지는 19세&nbsp;미만은 접근&nbsp;금지입니다.</span>
+      <span>당신은 성인입니까?</span>
+    </p>
+    <div class="gate-actions">
+      <button type="button" class="yes" id="gate-yes">네</button>
+      <button type="button" id="gate-no">아니오</button>
+    </div>
+  </div>
+</div>
+
+<div class="wm" aria-hidden="true" style="--wm:url(images/01.webp)"></div>
+
+<main inert>
+  <div class="top">
+    <div class="bar">
+      <span>Private recording</span>
+      <b>Adult only · 19+</b>
+    </div>
+    <nav aria-label="페이지">
+      <a href="index.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="love.html" aria-current="page">Love</a>
+    </nav>
+  </div>
+
+  <section class="view" id="page-love" data-page="love">
+    <div class="lover-wrap">
+      <h2>Bae</h2>
+      <a class="lover" href="https://x.com/co0_916" target="_blank" rel="noopener">
+        <div class="lover-main">
+          <span class="tag"><i>&#9829;</i> BAE</span>
+          <span class="nick">@co0_916</span>
+        </div>
+        <span class="go">X &rarr;</span>
+      </a>
+    </div>
+    <div>
+      <h2>BFF</h2>
+      <p class="abc">ABC 순서로 기재되어 있습니다</p>
+      <ul class="lovers">
+        <li style="--i:0"><a href="https://x.com/ASANBESTME" target="_blank" rel="noopener"><span>@</span>ASANBESTME</a></li>
+        <li style="--i:1"><a href="https://x.com/cheeesee_shya" target="_blank" rel="noopener"><span>@</span>cheeesee_shya</a></li>
+        <li style="--i:2"><a href="https://x.com/dotori_z" target="_blank" rel="noopener"><span>@</span>dotori_z</a></li>
+        <li style="--i:3"><a href="https://x.com/M__Ryang" target="_blank" rel="noopener"><span>@</span>M__Ryang</a></li>
+        <li style="--i:4"><a href="https://x.com/mu_0_k" target="_blank" rel="noopener"><span>@</span>mu_0_k</a></li>
+        <li style="--i:5"><a href="https://x.com/Obsession_Zt" target="_blank" rel="noopener"><span>@</span>Obsession_Zt</a></li>
+        <li style="--i:6"><a href="https://x.com/seugooooi" target="_blank" rel="noopener"><span>@</span>seugooooi</a></li>
+        <li style="--i:7"><a href="https://x.com/Xx___yuu" target="_blank" rel="noopener"><span>@</span>Xx___yuu</a></li>
+      </ul>
+    </div>
+    <a class="next" href="index.html">Profile <span class="arr">&rarr;</span></a>
+  </section>
+  <footer>
+    <span>19세 미만 열람 불가</span>
+  </footer>
+</main>
+
+<div id="shield" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>

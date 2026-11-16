@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>녹화 중</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fx vig" aria-hidden="true"></div>
+<div class="fx hud" aria-hidden="true">
+  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+  <div class="tl"><span class="dot"></span><span class="rec">REC</span><span id="elapsed">00:00:00</span></div>
+  <div class="tr" id="channel">CH 02 GALLERY</div>
+  <div class="bl" id="clock">2026.11.07 00:00:00</div>
+  <div class="br">PLAY &#9654; SP</div>
+</div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="성인 확인">
+  <div class="gate-bars" aria-hidden="true"></div>
+  <span class="osd l" aria-hidden="true">&#9654; PLAY</span>
+  <span class="osd r" aria-hidden="true">AV-1</span>
+
+  <div class="gate-box" id="gate-load">
+    <p class="stand"><span class="dot"></span>PLEASE STAND BY</p>
+    <div class="meter" aria-hidden="true"><i id="gate-bar"></i></div>
+    <p class="pct" id="gate-pct" role="status">LOADING 0%</p>
+  </div>
+
+  <div class="gate-box" id="gate-ask" hidden>
+    <div class="gate-head">
+      <div class="badge" aria-hidden="true">19+</div>
+      <p class="gate-note">성인이 아닐 경우<br>책임지지 않습니다.</p>
+    </div>
+    <p class="gate-title" id="gate-title">
+      <span>이 페이지는 19세&nbsp;미만은 접근&nbsp;금지입니다.</span>
+      <span>당신은 성인입니까?</span>
+    </p>
+    <div class="gate-actions">
+      <button type="button" class="yes" id="gate-yes">네</button>
+      <button type="button" id="gate-no">아니오</button>
+    </div>
+  </div>
+</div>
+
+<div class="wm" aria-hidden="true" style="--wm:url(images/01.webp)"></div>
+
+<main inert>
+  <div class="top">
+    <div class="bar">
+      <span>Private recording</span>
+      <b>Adult only · 19+</b>
+    </div>
+    <nav aria-label="페이지">
+      <a href="index.html">Profile</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="love.html">Love</a>
+    </nav>
+  </div>
+
+  <section class="view" id="page-gallery" data-page="gallery">
+    <div class="gallery" id="gallery">
+      <div class="stage">
+        <figure class="slot"><span class="cam">CAM 02</span><img src="images/17.webp" alt="흑백 숲의 도리이 앞에서 여우 가면을 얼굴 옆에 든 남자" width="1200" height="821" loading="lazy"></figure>
+      </div>
+      <div class="thumbs">
+        <figure class="slot p"><span class="cam">CAM 03</span><div class="blurbg" aria-hidden="true"></div><img src="images/18.webp" alt="파란 큰 글씨 포스터 앞에서 재킷을 걸치고 앉은 남자" width="821" height="1200" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 04</span><img src="images/19.webp" alt="물이 찬 타일 바닥 위에서 서로 가까이 붙어 있는 두 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot p"><span class="cam">CAM 05</span><div class="blurbg" aria-hidden="true"></div><img src="images/20.webp" alt="건반이 있는 방에서 입을 맞추는 남자와 여자" width="821" height="1200" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 06</span><img src="images/21.webp" alt="침대 위에서 몸을 맞대고 있는 두 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 07</span><img src="images/22.webp" alt="서로 얼굴을 맞대고 안겨 있는 남자와 여자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 08</span><img src="images/23.webp" alt="분홍 머리의 남자가 팔에 얼굴을 기대고 있는 모습" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot p"><span class="cam">CAM 09</span><div class="blurbg" aria-hidden="true"></div><img src="images/24.webp" alt="군번줄을 한 남자가 금발 남자와 입을 맞추려는 모습" width="821" height="1200" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 10</span><img src="images/25.webp" alt="분홍 스웨터를 입은 남자와 입을 맞추는 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 11</span><img src="images/26.webp" alt="복숭아를 핥는 셔츠 차림의 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 12</span><img src="images/27.webp" alt="꽃다발을 안고 비눗방울 사이에서 위를 올려다보는 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot p"><span class="cam">CAM 13</span><div class="blurbg" aria-hidden="true"></div><img src="images/28.webp" alt="빗속에서 공을 차다 넘어져 입을 맞추는 두 남자의 세 컷 만화" width="821" height="1200" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 14</span><img src="images/29.webp" alt="소프트 아이스크림을 먹는 셔츠 차림의 남자 옆모습" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 15</span><img src="images/30.webp" alt="분홍 배경에서 병에 든 흰 액체를 입으로 받는 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 16</span><img src="images/31.webp" alt="반짝이는 조명 앞에서 입을 맞추려는 두 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot p"><span class="cam">CAM 17</span><div class="blurbg" aria-hidden="true"></div><img src="images/32.webp" alt="침대 위에서 반바지 차림으로 엎드려 있는 남자의 뒷모습" width="821" height="1200" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 18</span><img src="images/33.webp" alt="파란 꽃 사이에서 투명 우산을 쓰고 위를 올려다보는 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 19</span><img src="images/34.webp" alt="꽃다발을 안고 노을 아래 비눗방울 속에 선 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 20</span><img src="images/35.webp" alt="분홍 털 스웨터를 입고 턱을 괴는 금발 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 21</span><img src="images/36.webp" alt="고양이 쿠션을 끌어안고 안락의자에 기대 있는 남자" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot p"><span class="cam">CAM 22</span><div class="blurbg" aria-hidden="true"></div><img src="images/37.webp" alt="검은 레이스와 셔츠 차림의 여자가 침대 위 남자의 목줄을 쥐고 내려다보는 일러스트" width="821" height="1200" loading="lazy"></figure>
+        <figure class="slot p"><span class="cam">CAM 23</span><div class="blurbg" aria-hidden="true"></div><img src="images/38.webp" alt="거울 앞에서 휴대폰으로 셀카를 찍는 여자와 뒤에서 안은 남자 일러스트" width="821" height="1200" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 24</span><img src="images/39.webp" alt="팔이 묶여 누운 남자 위로 여자가 몸을 숙인 일러스트" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 25</span><img src="images/40.webp" alt="손목이 묶인 채 누운 남자에게 여자가 얼굴을 가까이 대는 일러스트" width="1200" height="821" loading="lazy"></figure>
+        <figure class="slot"><span class="cam">CAM 26</span><img src="images/41.webp" alt="베개에 기대 누운 남자 위로 여자가 얼굴을 맞댄 일러스트" width="1200" height="821" loading="lazy"></figure>
+      </div>
+      <p class="hint">작은 사진을 누르면 위 큰 화면과 자리가 바뀌어요</p>
+    </div>
+    <a class="next" href="love.html">Love <span class="arr">&rarr;</span></a>
+  </section>
+  <footer>
+    <span>19세 미만 열람 불가</span>
+  </footer>
+</main>
+
+<div id="shield" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>
