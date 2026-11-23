@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GUN-latio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fx vig" aria-hidden="true"></div>
+<div class="fx hud" aria-hidden="true">
+  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+  <div class="tl"><span class="dot"></span><span class="rec">REC</span><span id="elapsed">00:00:00</span></div>
+  <div class="tr" id="channel">CH 02 CHARACTER</div>
+  <div class="bl" id="clock">2026.11.07 00:00:00</div>
+  <div class="br">NVG &#9654; ON</div>
+</div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="접근 확인">
+  <div class="gate-bars" aria-hidden="true"></div>
+  <span class="osd l" aria-hidden="true">&#9654; REC</span>
+  <span class="osd r" aria-hidden="true">NVG</span>
+
+  <div class="gate-box" id="gate-load">
+    <p class="stand"><span class="dot"></span>PLEASE STAND BY</p>
+    <div class="meter" aria-hidden="true"><i id="gate-bar"></i></div>
+    <p class="pct" id="gate-pct" role="status">LOADING 0%</p>
+  </div>
+
+  <div class="gate-box" id="gate-ask" hidden>
+    <div class="gate-head">
+      <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></div>
+    </div>
+    <p class="gate-title" id="gate-title">
+      <span>열람 제한 자료입니다.</span>
+      <span>해당&nbsp;자료에 접근하시겠습니까?</span>
+    </p>
+    <div class="gate-actions">
+      <button type="button" class="yes" id="gate-yes">네</button>
+      <button type="button" id="gate-no">아니오</button>
+    </div>
+  </div>
+</div>
+
+<div class="wm" aria-hidden="true" style="--wm:url(images/01.webp)"></div>
+
+<main inert>
+  <div class="top">
+    <div class="bar">
+      <span>Private recording</span>
+      <b>Restricted data · LV.3</b>
+    </div>
+    <nav aria-label="페이지">
+      <a href="index.html">Profile</a>
+      <a href="character.html" aria-current="page">Character</a>
+      <a href="love.html">Love</a>
+    </nav>
+  </div>
+
+  <section class="view" id="page-character" data-page="character">
+    <p class="filehdr">Unit roster <span>12 PERSONNEL // 2 SQUADS</span></p>
+    <header class="phead">
+      <h1 class="ptitle">캐릭터</h1>
+      <p class="psub">태건의 또 다른 모습.</p>
+    </header>
+    <div class="cgroup">
+      <h2>남자</h2>
+      <ul class="cards">
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 02</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/06.webp" alt="전투 조끼를 입고 앞머리로 눈을 가린 채 입술에 피어싱을 한 남자 일러스트 (XENO)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>XENO</dd></div>
+            <div><dt>본명</dt><dd>이선제</dd></div>
+            <div><dt>별명</dt><dd>삽살개</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 03</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/07.webp" alt="전투 조끼를 입고 노란 눈으로 고개를 숙여 바라보는 남자 일러스트 (해성)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>해성</dd></div>
+            <div><dt>본명</dt><dd>정해성</dd></div>
+            <div><dt>별명</dt><dd>—</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 04</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/08.webp" alt="전투 조끼를 입고 귀에 피어싱을 한 채 눈을 내리깐 남자 일러스트 (Q)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>Q</dd></div>
+            <div><dt>본명</dt><dd>김지온</dd></div>
+            <div><dt>별명</dt><dd>—</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 05</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/09.webp" alt="코에 반창고를 붙이고 전투 조끼를 입은 짙은 머리 남자 일러스트 (승빈)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>승빈</dd></div>
+            <div><dt>본명</dt><dd>이승빈</dd></div>
+            <div><dt>별명</dt><dd>양아치</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 06</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/10.webp" alt="전투 조끼를 입고 비스듬히 미소 짓는 남자 일러스트 (석우)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>석우</dd></div>
+            <div><dt>본명</dt><dd>윤석우</dd></div>
+            <div><dt>별명</dt><dd>아저씨</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 07</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/11.webp" alt="전투 조끼 차림에 목에 나비 문신이 있고 붉은 눈으로 내려다보는 검은 머리 남자 일러스트 (ONE)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>ONE</dd></div>
+            <div><dt>본명</dt><dd>이제원</dd></div>
+            <div><dt>별명</dt><dd>—</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 08</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/12.webp" alt="짐승 귀와 꼬리가 달린 은발 남자가 전투 조끼를 입고 미소 짓는 일러스트 (비)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>비</dd></div>
+            <div><dt>본명</dt><dd>김세진</dd></div>
+            <div><dt>별명</dt><dd>—</dd></div>
+          </dl>
+        </li>
+      </ul>
+    </div>
+    <div class="cgroup">
+      <h2>여자</h2>
+      <ul class="cards">
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 09</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/13.webp" alt="전투 조끼를 입은 긴 은발의 여자가 보라색 눈으로 바라보는 일러스트 (예나)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>YENA</dd></div>
+            <div><dt>본명</dt><dd>주예나</dd></div>
+            <div><dt>별명</dt><dd>—</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 10</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/14.webp" alt="하트 안대를 한 흰 머리 여자가 전술 조끼를 입고 웃는 일러스트 (Ophelia Quinn)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>Ophelia Quinn</dd></div>
+            <div><dt>본명</dt><dd>Ellie Valentine</dd></div>
+            <div><dt>별명</dt><dd>리아</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 11</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/15.webp" alt="전투 조끼를 입고 딸기우유 팩을 빨대로 마시는 단발머리 여자 일러스트 (제희)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>제희</dd></div>
+            <div><dt>본명</dt><dd>이제희</dd></div>
+            <div><dt>별명</dt><dd>딸기공주</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 12</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/16.webp" alt="붉은 눈에 긴 검은 머리의 여자가 전투 조끼를 입은 일러스트 (제경)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>제경</dd></div>
+            <div><dt>본명</dt><dd>이제경</dd></div>
+            <div><dt>별명</dt><dd>—</dd></div>
+          </dl>
+        </li>
+        <li class="char">
+          <figure class="slot"><span class="cam">CAM 13</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED</span><img src="images/17.webp" alt="고양이 귀와 쌍갈래 머리를 한 여자가 전투 조끼를 입고 검은 발톱 장갑을 든 일러스트 (요시)" width="832" height="1216" loading="lazy"></figure>
+          <dl class="cinfo">
+            <div><dt>활동명</dt><dd>YOSHI</dd></div>
+            <div><dt>본명</dt><dd>배요시</dd></div>
+            <div><dt>별명</dt><dd>—</dd></div>
+          </dl>
+        </li>
+      </ul>
+    </div>
+    <a class="next" href="love.html">Love <span class="arr">&rarr;</span></a>
+  </section>
+  <footer>
+    <span>허가되지 않은 열람 금지</span>
+  </footer>
+</main>
+
+<div id="shield" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>

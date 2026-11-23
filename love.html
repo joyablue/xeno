@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>녹화 중</title>
+<title>GUN-latio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap">
 <style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="style.css">
@@ -15,13 +15,13 @@
   <div class="tl"><span class="dot"></span><span class="rec">REC</span><span id="elapsed">00:00:00</span></div>
   <div class="tr" id="channel">CH 03 LOVE</div>
   <div class="bl" id="clock">2026.11.07 00:00:00</div>
-  <div class="br">PLAY &#9654; SP</div>
+  <div class="br">NVG &#9654; ON</div>
 </div>
 
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="성인 확인">
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="접근 확인">
   <div class="gate-bars" aria-hidden="true"></div>
-  <span class="osd l" aria-hidden="true">&#9654; PLAY</span>
-  <span class="osd r" aria-hidden="true">AV-1</span>
+  <span class="osd l" aria-hidden="true">&#9654; REC</span>
+  <span class="osd r" aria-hidden="true">NVG</span>
 
   <div class="gate-box" id="gate-load">
     <p class="stand"><span class="dot"></span>PLEASE STAND BY</p>
@@ -31,12 +31,11 @@
 
   <div class="gate-box" id="gate-ask" hidden>
     <div class="gate-head">
-      <div class="badge" aria-hidden="true">19+</div>
-      <p class="gate-note">성인이 아닐 경우<br>책임지지 않습니다.</p>
+      <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></div>
     </div>
     <p class="gate-title" id="gate-title">
-      <span>이 페이지는 19세&nbsp;미만은 접근&nbsp;금지입니다.</span>
-      <span>당신은 성인입니까?</span>
+      <span>열람 제한 자료입니다.</span>
+      <span>해당&nbsp;자료에 접근하시겠습니까?</span>
     </p>
     <div class="gate-actions">
       <button type="button" class="yes" id="gate-yes">네</button>
@@ -51,28 +50,29 @@
   <div class="top">
     <div class="bar">
       <span>Private recording</span>
-      <b>Adult only · 19+</b>
+      <b>Restricted data · LV.3</b>
     </div>
     <nav aria-label="페이지">
       <a href="index.html">Profile</a>
-      <a href="gallery.html">Gallery</a>
+      <a href="character.html">Character</a>
       <a href="love.html" aria-current="page">Love</a>
     </nav>
   </div>
 
   <section class="view" id="page-love" data-page="love">
+    <p class="filehdr">Allied contacts <span>09 LISTED // PRIORITY: 연인</span></p>
     <div class="lover-wrap">
-      <h2>Bae</h2>
+      <h2>연인</h2>
       <a class="lover" href="https://x.com/co0_916" target="_blank" rel="noopener">
         <div class="lover-main">
-          <span class="tag"><i>&#9829;</i> BAE</span>
+          <span class="tag"><i>&#9829;</i> 연인</span>
           <span class="nick">@co0_916</span>
         </div>
         <span class="go">X &rarr;</span>
       </a>
     </div>
     <div>
-      <h2>BFF</h2>
+      <h2>인연</h2>
       <p class="abc">ABC 순서로 기재되어 있습니다</p>
       <ul class="lovers">
         <li style="--i:0"><a href="https://x.com/ASANBESTME" target="_blank" rel="noopener"><span>@</span>ASANBESTME</a></li>
@@ -88,7 +88,7 @@
     <a class="next" href="index.html">Profile <span class="arr">&rarr;</span></a>
   </section>
   <footer>
-    <span>19세 미만 열람 불가</span>
+    <span>허가되지 않은 열람 금지</span>
   </footer>
 </main>
 

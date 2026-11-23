@@ -6,8 +6,17 @@
   var askBox = document.getElementById("gate-ask");
   var gateReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // the pass only carries over when moving between this site's own pages; opening or reloading asks again
   var passed = false;
-  try { passed = sessionStorage.getItem("xeno-adult") === "1"; } catch (e) {}
+  try {
+    var navAt = +sessionStorage.getItem("xeno-nav") || 0;
+    sessionStorage.removeItem("xeno-nav");
+    passed = sessionStorage.getItem("xeno-adult") === "1" && Date.now() - navAt < 8000;
+  } catch (e) {}
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (a && a.origin === location.origin) { try { sessionStorage.setItem("xeno-nav", String(Date.now())); } catch (x) {} }
+  }, true);
   function onYes() {
     try { sessionStorage.setItem("xeno-adult", "1"); } catch (e) {}
     openPage();
@@ -20,7 +29,7 @@
     for (var q = 0; q < junk.length; q++) junk[q].remove();
     askBox.innerHTML =
       '<p class="gate-title"><span>접근이 차단되었습니다.</span></p>' +
-      '<p class="gate-note">이 페이지는 성인만 볼 수 있어요. 창을 닫아 주세요.</p>';
+      '<p class="gate-note">창을 닫아 주세요.</p>';
   }
   function reveal() {
     loadBox.hidden = true;
@@ -301,4 +310,38 @@
   }
   window.addEventListener("keydown", shot, true);
   window.addEventListener("keyup", shot, true);
+})();
+(function () {
+  var groups = document.querySelectorAll(".cgroup");
+  Array.prototype.forEach.call(groups, function (g) {
+    var list = g.querySelector(".cards");
+    if (!list) return;
+    var nav = document.createElement("div");
+    nav.className = "carr";
+    var prev = document.createElement("button"), next = document.createElement("button");
+    prev.type = next.type = "button";
+    prev.textContent = "\u2039"; next.textContent = "\u203A";
+    prev.setAttribute("aria-label", "이전"); next.setAttribute("aria-label", "다음");
+    nav.appendChild(prev); nav.appendChild(next); g.appendChild(nav);
+    function step() { var c = list.querySelector(".char"); return c ? c.getBoundingClientRect().width + 12 : 200; }
+    function upd() {
+      var max = list.scrollWidth - list.clientWidth;
+      nav.classList.toggle("on", max > 2);
+      prev.disabled = list.scrollLeft <= 2;
+      next.disabled = list.scrollLeft >= max - 2;
+    }
+    prev.addEventListener("click", function () { list.scrollBy({ left: -step(), behavior: "smooth" }); });
+    next.addEventListener("click", function () { list.scrollBy({ left: step(), behavior: "smooth" }); });
+    list.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    // mouse drag (touch already swipes natively)
+    var down = false, sx = 0, sl = 0;
+    list.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; sx = e.clientX; sl = list.scrollLeft; list.classList.add("drag");
+    });
+    window.addEventListener("pointermove", function (e) { if (down) list.scrollLeft = sl - (e.clientX - sx); });
+    window.addEventListener("pointerup", function () { if (down) { down = false; list.classList.remove("drag"); upd(); } });
+    upd();
+  });
 })();
