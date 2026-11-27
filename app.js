@@ -345,3 +345,47 @@
     upd();
   });
 })();
+/* page transition: iris wipe (screen closes to a circle, then opens on the next page) */
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var iris = document.createElement("div"); iris.className = "iris"; iris.setAttribute("aria-hidden", "true");
+  var ring = document.createElement("div"); ring.className = "iris-ring"; ring.setAttribute("aria-hidden", "true");
+  function maxR() { return Math.hypot(window.innerWidth, window.innerHeight) / 2 + 28; }
+  function setR(r) {
+    iris.style.setProperty("--r", r + "px");
+    ring.style.width = ring.style.height = (r * 2) + "px";
+    ring.style.opacity = (r <= 1 || r >= maxR() - 2) ? 0 : 1;
+  }
+  function inOut(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+  function outCubic(p) { return 1 - Math.pow(1 - p, 3); }
+  function run(from, to, ms, ease, done) {
+    var t0 = performance.now();
+    (function f(now) {
+      var p = Math.min(1, (now - t0) / ms);
+      setR(from + (to - from) * ease(p));
+      if (p < 1) requestAnimationFrame(f); else if (done) done();
+    })(t0);
+  }
+  function mount() { if (!iris.parentNode) { document.body.appendChild(iris); document.body.appendChild(ring); } }
+  function unmount() { if (iris.parentNode) iris.parentNode.removeChild(iris); if (ring.parentNode) ring.parentNode.removeChild(ring); }
+  var opening = false;
+  try { opening = sessionStorage.getItem("xeno-iris") === "1"; sessionStorage.removeItem("xeno-iris"); } catch (e) {}
+  if (opening && !reduce) {
+    mount(); setR(0); root.classList.remove("iris-in");
+    run(0, maxR(), 640, outCubic, unmount);
+  } else { root.classList.remove("iris-in"); }
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) { unmount(); root.classList.remove("iris-in"); } });
+  function norm(p) { return p.replace(/index\.html$/, ""); }
+  document.addEventListener("click", function (ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || reduce) return;
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a || a.origin !== location.origin || a.target === "_blank" || a.hasAttribute("download")) return;
+    if (norm(a.pathname) === norm(location.pathname)) return;
+    ev.preventDefault();
+    var href = a.href;
+    try { sessionStorage.setItem("xeno-iris", "1"); sessionStorage.setItem("xeno-nav", String(Date.now())); } catch (e) {}
+    mount(); setR(maxR());
+    run(maxR(), 0, 520, inOut, function () { location.href = href; });
+  });
+})();
