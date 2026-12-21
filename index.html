@@ -3,137 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{if(sessionStorage.getItem("xeno-iris")==="1")document.documentElement.classList.add("iris-in")}catch(e){}</script>
-<title>GUN-latio</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Stardos+Stencil:wght@700&family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap">
-<style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="theme-color" content="#fbeee6">
+<meta name="claude:search" content="비 내리는 파스텔 하늘 배경의 모바일 앱 스타일 캐릭터 소개 페이지. 하단 탭으로 XENO 홈과 캐릭터 카드를 오가고, 아바타를 누르면 사진을 크게 볼 수 있다. 일러스트 캐릭터 프로필 사이트와 비슷하다.">
+<title>XENO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Gamja+Flower&display=swap" rel="stylesheet">
+<style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}</style>
+<noscript><style>.splash{display:none}.screen{display:block}body{overflow:auto}</style></noscript>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="fx vig" aria-hidden="true"></div>
-<div class="fx hud" aria-hidden="true">
-  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-  <div class="tl"><span class="dot"></span><span class="rec">REC</span><span id="elapsed">00:00:00</span></div>
-  <div class="tr" id="channel">CH 01 PROFILE</div>
-  <div class="bl" id="clock">2026.11.07 00:00:00</div>
-  <div class="br">NVG &#9654; ON</div>
-</div>
-
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="접근 확인">
-  <div class="gate-bars" aria-hidden="true"></div>
-  <span class="osd l" aria-hidden="true">&#9654; REC</span>
-  <span class="osd r" aria-hidden="true">NVG</span>
-
-  <div class="gate-box" id="gate-load">
-    <p class="stand"><span class="dot"></span>PLEASE STAND BY</p>
-    <div class="meter" aria-hidden="true"><i id="gate-bar"></i></div>
-    <p class="pct" id="gate-pct" role="status">LOADING 0%</p>
-  </div>
-
-  <div class="gate-box" id="gate-ask" hidden>
-    <div class="gate-head">
-      <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></div>
-    </div>
-    <p class="gate-title" id="gate-title">
-      <span>열람 제한 자료입니다.</span>
-      <span>해당&nbsp;자료에 접근하시겠습니까?</span>
-    </p>
-    <div class="gate-actions">
-      <button type="button" class="yes" id="gate-yes">네</button>
-      <button type="button" id="gate-no">아니오</button>
-    </div>
-  </div>
-</div>
-
-<div class="wm" aria-hidden="true" style="--wm:url(images/01.webp)"></div>
-
-<main inert>
-  <div class="top">
-    <div class="bar">
-      <span>Private recording</span>
-      <b>Restricted data · LV.3</b>
-    </div>
-    <nav aria-label="페이지">
-      <a href="index.html" aria-current="page">Profile</a>
-      <a href="character.html">Character</a>
-      <a href="love.html">Love</a>
-    </nav>
-  </div>
-
-  <section class="view" id="page-profile" data-page="profile">
-    <p class="filehdr">Personnel file <span>NO. 0916 // CLEARANCE LV.3</span></p>
-    <header class="who">
-    <div class="namerow">
-        <div class="nameline">
-          <h1>GUN</h1>
-          <span class="adult">기밀</span>
-        </div>
-        <a class="id" href="https://x.com/gun0_916" target="_blank" rel="noopener">@gun0_916</a>
-      </div>
-      <dl class="info">
-        <div class="row"><dt>ALIAS</dt><dd>여공남수의 걔</dd></div>
-        <div class="row"><dt>NAME</dt><dd>박태건</dd></div>
-        <div class="row"><dt>JOB</dt><dd>백수</dd></div>
-      </dl>
-      <div class="meta cols">
-        <div>
-          <h2>Fetish</h2>
-          <ul class="tags trait">
-            <li>MASOCHIST</li>
-            <li>BONDAGE</li>
-            <li>PET</li>
-            <li>COUGAR</li>
-          </ul>
-        </div>
-        <div>
-          <h2>Links</h2>
-          <div class="links">
-            <a class="link" href="https://x.com/gun0_916" target="_blank" rel="noopener">X <span>@gun0_916</span></a>
-            <a class="link" href="https://www.youtube.com/@GUN-latio" target="_blank" rel="noopener">YOUTUBE <span>@GUN-latio</span></a>
-          </div>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="splash" id="splash" aria-hidden="true"><svg viewBox="0 0 32 32" width="60" height="60" aria-hidden="true"><path d="M6.500 10c-3 .5-4.500 5-3.500 10 1.500-.5 3-2 4-4.500z" fill="#3b3640"/><path d="M25.500 10c3 .5 4.500 5 3.500 10-1.500-.5-3-2-4-4.500z" fill="#3b3640"/><path d="M16 5c-5.500 0-9.500 4-9.500 10 0 6.500 3.800 11.500 9.500 11.500s9.500-5 9.500-11.500c0-6-4-10-9.500-10z" fill="#efe7d8" stroke="#1b1a24" stroke-width="1.200"/><path class="dfr" d="M6.800 17c1.500 1.500 2.500-.5 3.700.8s2-1.200 3.200.4 2-1.400 3.100.2 2-1.200 3.200 0 2.200.6 3.200-1c.3-6-3.500-11.500-9.200-11.500S6.500 11 6.800 17z" fill="#d9cdb8" stroke="#1b1a24" stroke-width="1" stroke-linejoin="round"/><circle cx="12.200" cy="18.500" r="1.100" fill="#1b1a24"/><circle cx="19.800" cy="18.500" r="1.100" fill="#1b1a24"/><ellipse cx="16" cy="21.500" rx="2.200" ry="1.600" fill="#1b1a24"/><path d="M16 23v1c-.8 1-2 1-2.800.2M16 24c.8 1 2 1 2.800.2" fill="none" stroke="#1b1a24" stroke-width="1" stroke-linecap="round"/><path d="M14.500 25.300c.3 1.800 3 1.800 3 0z" fill="#e5484d"/></svg></div>
+<div class="app">
+  <header class="appbar"><button type="button" class="chip" data-go="home" aria-label="홈으로"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M6.500 10c-3 .5-4.500 5-3.500 10 1.500-.5 3-2 4-4.500z" fill="#3b3640"/><path d="M25.500 10c3 .5 4.500 5 3.500 10-1.500-.5-3-2-4-4.500z" fill="#3b3640"/><path d="M16 5c-5.500 0-9.500 4-9.500 10 0 6.500 3.800 11.500 9.500 11.500s9.500-5 9.500-11.500c0-6-4-10-9.500-10z" fill="#efe7d8" stroke="#1b1a24" stroke-width="1.200"/><path class="dfr" d="M6.800 17c1.500 1.500 2.500-.5 3.700.8s2-1.200 3.200.4 2-1.400 3.100.2 2-1.200 3.200 0 2.200.6 3.200-1c.3-6-3.500-11.500-9.200-11.500S6.500 11 6.800 17z" fill="#d9cdb8" stroke="#1b1a24" stroke-width="1" stroke-linejoin="round"/><circle cx="12.200" cy="18.500" r="1.100" fill="#1b1a24"/><circle cx="19.800" cy="18.500" r="1.100" fill="#1b1a24"/><ellipse cx="16" cy="21.500" rx="2.200" ry="1.600" fill="#1b1a24"/><path d="M16 23v1c-.8 1-2 1-2.800.2M16 24c.8 1 2 1 2.800.2" fill="none" stroke="#1b1a24" stroke-width="1" stroke-linecap="round"/><path d="M14.500 25.300c.3 1.800 3 1.800 3 0z" fill="#e5484d"/></svg>XENO</button><button type="button" class="bgm" id="bgm" aria-pressed="false" aria-label="배경음 켜기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9.500h3.200L12 5.500v13l-4.800-4H4z"/><path class="w1" d="M15.300 9.300a4 4 0 0 1 0 5.400"/><path class="w2" d="M17.800 6.800a7.500 7.500 0 0 1 0 10.400"/><path class="xx" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg><span class="bgm-k">배경음</span><b class="bgm-s">OFF</b></button></header>
+  <main class="screens" id="screens">
+    <section class="screen on" id="home" aria-label="Home">
+      <div class="cover">
+        <img src="images/13.webp" alt="" width="1024" height="1024" style="object-position:12% 50%">
+        <canvas id="rain2" aria-hidden="true"></canvas>
+        <div class="tag" role="img" aria-label="얘는 제노!"><div class="txt" aria-hidden="true"><b class="n2">얘는</b><b class="n2">제노!</b><svg class="dd" viewBox="0 0 130 130"><path class="sq" pathLength="1" d="M6 104c8-6 14 4 22-2s14 4 22-2 14 4 22-2 10 2 14-1"/><path class="ar1" pathLength="1" d="M90 108c10 0 18-6 24-18"/><path class="ar2" pathLength="1" d="M107 92l7-4 1 9"/><path class="st" d="M92 -10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><g transform="translate(4 112) scale(.8)"><path class="ht" d="M10 14c-4-6-12-2-9 4 2 4 9 8 9 8s7-4 9-8c3-6-5-10-9-4z"/></g></svg></div></div>
+        <div class="who">
+          <div class="id"><div><h1>XENO</h1><p><a class="xh" href="https://x.com/xen0_916" target="_blank" rel="noopener">@xen0_916</a></p></div></div>
         </div>
       </div>
-    </header>
-    <div class="cols">
-      <div>
-        <h2>Field</h2>
-        <ul class="tags like">
-          <li>NAI V5</li>
-          <li>SUNO</li>
-          <li>YOUTUBE</li>
-          <li>Bot / RP</li>
-        </ul>
+      <div class="stats">
+        <button class="stat" data-go="character" hidden style="display:none"><span>Character</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="stat" data-go="field"><span>Field</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="stat" data-go="dislike"><span>Dislike</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <a class="stat" href="https://www.youtube.com/@bj-xeno" target="_blank" rel="noopener"><span>YouTube</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
-      <div>
-        <h2>Dislike</h2>
-        <ul class="tags dislike">
-          <li>내로남불</li>
-          <li>공주짓</li>
-          <li>뒷담화</li>
-          <li>이간질</li>
-          <li>정신병자</li>
-          <li>허공저격</li>
-        </ul>
-      </div>
-    </div>
-    <div class="hero">
-      <figure class="slot portrait"><span class="cam">CAM 01</span><i class="ret" aria-hidden="true"></i><span class="stamp" aria-hidden="true">CLASSIFIED<small>비공개 기록</small></span><span class="dogtag" aria-hidden="true"><span class="plate"><b>GUN</b><i>NO.0916</i><i>박태건</i></span></span><img src="images/02.webp" alt="전술 조끼와 무전기를 착용한 백발 남자가 아래를 내려다보는 일러스트" width="832" height="1216"></figure>
-    </div>
-    <div class="cgroup shots">
-      <h2>Record</h2>
-      <ul class="cards">
-        <li class="char"><figure class="slot"><span class="cam">CAM 14</span><i class="ret" aria-hidden="true"></i><img src="images/03.webp" alt="금발 남자가 정원에서 긴 머리 여자를 끌어안고 올려다보는 일러스트" width="1024" height="1024" loading="lazy"></figure></li>
-        <li class="char"><figure class="slot"><span class="cam">CAM 15</span><i class="ret" aria-hidden="true"></i><img src="images/04.webp" alt="금발 남자가 뒤에서 검은 머리에 분홍 브릿지 여자를 안고 있는 일러스트" width="1024" height="1024" loading="lazy"></figure></li>
-        <li class="char"><figure class="slot"><span class="cam">CAM 16</span><i class="ret" aria-hidden="true"></i><img src="images/05.webp" alt="거울 앞에서 금발 남자가 여자를 뒤에서 안고 휴대폰으로 셀카를 찍는 일러스트" width="1024" height="1024" loading="lazy"></figure></li>
-      </ul>
-    </div>
-    <a class="next" href="character.html">Character <span class="arr">&rarr;</span></a>
-  </section>
-  <footer>
-    <span>허가되지 않은 열람 금지</span>
-  </footer>
-</main>
-
+    </section>
+    <section class="screen pad" id="character" aria-label="Character">
+      <h2 class="title">Character</h2>
+      <article class="cc m" style="--i:0"><div class="cc-ph"><img src="images/09.webp" alt="" draggable="false" style="object-position:50% 14%"></div><header class="cc-h"><span class="cc-no">01</span><h3>제노(帝努)<svg class="ni" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-45 16 16)"><rect x="1.500" y="9.500" width="29" height="13" rx="6.500" fill="#f3cfa6" stroke="#b98a58" stroke-width="1.200"/><rect x="10.500" y="9.500" width="11" height="13" fill="#fbe6c8" stroke="#b98a58" stroke-width="1.200"/><g fill="#d8b085"><circle cx="5.500" cy="13" r=".9"/><circle cx="5.500" cy="19" r=".9"/><circle cx="8" cy="16" r=".9"/><circle cx="26.500" cy="13" r=".9"/><circle cx="26.500" cy="19" r=".9"/><circle cx="24" cy="16" r=".9"/></g><g fill="#fff" opacity=".75"><circle cx="13.300" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/><circle cx="18.700" cy="13" r=".8"/><circle cx="13.300" cy="16" r=".8"/><circle cx="16" cy="16" r=".8"/><circle cx="18.700" cy="16" r=".8"/><circle cx="13.300" cy="19" r=".8"/><circle cx="16" cy="19" r=".8"/><circle cx="18.700" cy="19" r=".8"/></g></g></svg></h3></header></article>
+      <article class="cc m" style="--i:1"><div class="cc-ph"><img src="images/06.webp" alt="" draggable="false" style="object-position:66% 22%"></div><header class="cc-h"><span class="cc-no">02</span><h3>선제(宣帝)<svg viewBox="0 0 32 32" class="ni" aria-hidden="true"><path d="M6.500 10c-3 .5-4.500 5-3.500 10 1.500-.5 3-2 4-4.500z" fill="#3b3640"/><path d="M25.500 10c3 .5 4.500 5 3.500 10-1.500-.5-3-2-4-4.500z" fill="#3b3640"/><path d="M16 5c-5.500 0-9.500 4-9.500 10 0 6.500 3.800 11.500 9.500 11.500s9.500-5 9.500-11.500c0-6-4-10-9.500-10z" fill="#efe7d8" stroke="#1b1a24" stroke-width="1.200"/><path class="dfr" d="M6.800 17c1.500 1.500 2.500-.5 3.700.8s2-1.200 3.200.4 2-1.400 3.100.2 2-1.200 3.200 0 2.200.6 3.200-1c.3-6-3.500-11.500-9.200-11.500S6.500 11 6.800 17z" fill="#d9cdb8" stroke="#1b1a24" stroke-width="1" stroke-linejoin="round"/><circle cx="12.200" cy="18.500" r="1.100" fill="#1b1a24"/><circle cx="19.800" cy="18.500" r="1.100" fill="#1b1a24"/><ellipse cx="16" cy="21.500" rx="2.200" ry="1.600" fill="#1b1a24"/><path d="M16 23v1c-.8 1-2 1-2.800.2M16 24c.8 1 2 1 2.800.2" fill="none" stroke="#1b1a24" stroke-width="1" stroke-linecap="round"/><path d="M14.500 25.300c.3 1.800 3 1.800 3 0z" fill="#e5484d"/></svg></h3></header></article>
+      <article class="cc m" style="--i:2"><div class="cc-ph"><img src="images/02.webp" alt="" draggable="false" style="object-position:60% 30%"></div><header class="cc-h"><span class="cc-no">03</span><h3>태건(太建)<svg class="ni" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#e7a41a" stroke-width="2.2" stroke-linecap="round"><path d="M25.00 16.00L28.50 16.00"/><path d="M22.36 22.36L24.84 24.84"/><path d="M16.00 25.00L16.00 28.50"/><path d="M9.64 22.36L7.16 24.84"/><path d="M7.00 16.00L3.50 16.00"/><path d="M9.64 9.64L7.16 7.16"/><path d="M16.00 7.00L16.00 3.50"/><path d="M22.36 9.64L24.84 7.16"/></g><circle cx="16" cy="16" r="6.6" fill="#ffc83d" stroke="#d9920f" stroke-width="1.2"/><circle cx="14" cy="13.8" r="1.6" fill="#fff3bf" opacity=".8"/></svg></h3></header></article>
+      <article class="cc m" style="--i:3"><div class="cc-ph"><img src="images/07.webp" alt="" draggable="false" style="object-position:52% 25%"></div><header class="cc-h"><span class="cc-no">04</span><h3>해성(海成)<svg class="ni" viewBox="0 0 32 32" aria-hidden="true"><path d="M20 9L3.500 24.500c-.6.6.1 1.600.9 1.200L15 21z" fill="#7fb6f5" opacity=".85"/><path d="M22 11L7 29c-.5.6.2 1.400.9 1l12.600-8z" fill="#a5ceff" opacity=".8"/><path d="M19 8.500L5.500 18.500c-.7.5-.2 1.600.7 1.400L16 17.500z" fill="#6aa8ee" opacity=".7"/><circle cx="22.500" cy="10.500" r="6" fill="#fff6c9" stroke="#e7b93a" stroke-width="1.300"/><circle cx="21" cy="9" r="1.800" fill="#fff"/></svg></h3></header></article>
+      <article class="cc m" style="--i:4">
+        <div class="cc-ph"><img src="images/main.webp" alt="" draggable="false" style="object-position:50% 8%"></div>
+        <header class="cc-h"><span class="cc-no">05</span><h3>백현(白賢)<svg class="ni" viewBox="0 0 32 32" aria-hidden="true"><path d="M5.500 12c-3 3-3.500 9-1 14 2-1 3.500-4 4-8z" fill="#f6a8d0"/><path d="M26.500 12c3 3 3.500 9 1 14-2-1-3.500-4-4-8z" fill="#b9a4f2"/><path d="M5 9l3.500 4.500L11 8.500z" fill="#fff" stroke="#2a2630" stroke-width=".9" stroke-linejoin="round"/><path d="M27 9l-3.500 4.500L21 8.500z" fill="#fff" stroke="#2a2630" stroke-width=".9" stroke-linejoin="round"/><path d="M16 22.500c-4.600 0-7-3.200-7-8 0-3.500 1.500-6 3-7.500h8c1.500 1.500 3 4 3 7.500 0 4.800-2.400 8-7 8z" transform="translate(0 1.500)" fill="#fff" stroke="#2a2630" stroke-width="1" stroke-linejoin="round"/><path d="M16 1.200l-2.800 7.800h5.600z" fill="#ffd34d" stroke="#d9920f" stroke-width=".9" stroke-linejoin="round"/><path d="M14.200 6.200l3.200-.9M13.700 7.800l4.300-1.200" stroke="#d9920f" stroke-width=".7"/><ellipse cx="16" cy="25" rx="4.200" ry="2.800" fill="#ffc9dc"/><circle cx="14.300" cy="25" r=".7" fill="#2a2630"/><circle cx="17.700" cy="25" r=".7" fill="#2a2630"/><path d="M11.200 17.500q1.400 1.400 2.800 0M18 17.500q1.400 1.400 2.800 0" fill="none" stroke="#2a2630" stroke-width="1.100" stroke-linecap="round"/></svg></h3></header>
+        <ul class="cc-list"><li><span class="k">연인</span><span class="v"><span class="v-in">루옌<button type="button" class="view-btn" data-view="images/couple.webp" data-k="MEMORY" data-t="백현 · 루옌" data-chat="루옌::아이 가벼워, 우리 아가.||백현::그래서 어디로 가?||루옌::오늘은 욕조에서." aria-label="루옌 추억 보기"><span>추억 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></span></li></ul>
+      </article>
+      <article class="cc f" style="--i:5">
+        <div class="cc-ph"><img src="images/avatar-large.webp" alt="" draggable="false" style="object-position:50% 42%"></div>
+        <header class="cc-h"><span class="cc-no">06</span><h3>사과(沙果)<svg class="ni" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9.4c-2.200-1.600-5.200-1.800-7.400.2-2.600 2.400-2.800 6.600-1 10.400 1.400 3 3.600 5.600 5.400 5.600 1.100 0 1.800-.6 3-.6s1.900.6 3 .6c1.800 0 4-2.600 5.400-5.600 1.800-3.800 1.600-8-1-10.400-2.200-2-5.200-1.800-7.400-.2z" fill="#e5484d"/><path d="M12 12.200c.6-1.400 1.800-2.200 3-2.300" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.500" stroke-linecap="round"/><path d="M16 9.600c0-2.200.8-4 2.400-5.200" fill="none" stroke="#1b1a24" stroke-width="1.600" stroke-linecap="round"/><path d="M17.400 7.400c1.600-2 4-2.200 6-1.400-.8 2.200-3.400 3.400-6 1.400z" fill="#4fb36b"/></svg></h3></header>
+        
+      </article>
+      <article class="cc m3" style="--i:5">
+        <div class="cc-ph"><img src="images/minwoo.webp" alt="" draggable="false" style="object-position:50% 31%"></div>
+        <header class="cc-h"><span class="cc-no">07</span><h3>민우(旻宇)<svg class="ni" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.500" fill="#ffd84d" stroke="#d9a21c" stroke-width="1.200"/><path d="M9.800 13.200q1.700-2.200 3.400 0M18.800 13.200q1.700-2.200 3.400 0" fill="none" stroke="#2a2630" stroke-width="1.500" stroke-linecap="round"/><path d="M9.500 18c1.200 4.600 11.800 4.600 13 0z" fill="#fff" stroke="#2a2630" stroke-width="1.300" stroke-linejoin="round"/><circle cx="8.600" cy="17" r="1.800" fill="#ff9d8a" opacity=".6"/><circle cx="23.400" cy="17" r="1.800" fill="#ff9d8a" opacity=".6"/></svg></h3></header>
+        <ul class="cc-list"><li><span class="k">특이사항</span><span class="v"><span class="v-in">백현의 첫사랑<button type="button" class="view-btn" data-view="images/memory.webp" data-k="MEMORY" data-t="백현 · 민우" data-chat="백현::...떠난다고?||민우::그러니까 웃어 줘." data-chat-pos="center" aria-label="민우 추억 보기"><span>추억 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></span></li></ul>
+      </article>
+    </section>
+    <section class="screen pad" id="dislike" aria-label="Dislike">
+      <h2 class="title">Dislike</h2>
+      <ul class="tiles"><li class="tile t-up" style="--i:0"><span class="no">01</span><b>내로남불</b><span class="chg up"><i>▲</i>2</span></li><li class="tile t-same" style="--i:1"><span class="no">02</span><b>공주짓</b><span class="chg">—</span></li><li class="tile t-down" style="--i:2"><span class="no">03</span><b>뒷담화</b><span class="chg down"><i>▼</i>2</span></li><li class="tile t-up" style="--i:3"><span class="no">04</span><b>이간질</b><span class="chg up"><i>▲</i>1</span></li><li class="tile t-down" style="--i:4"><span class="no">05</span><b>정신병자</b><span class="chg down"><i>▼</i>1</span></li><li class="tile t-new" style="--i:5"><span class="no">06</span><b>허공저격</b><span class="chg new"><i>NEW</i></span></li></ul>
+    </section>
+    <section class="screen pad" id="field" aria-label="Field">
+      <h2 class="title">Field</h2>
+      <ul class="tiles"><li class="tile t-same" style="--i:0"><span class="no">01</span><b>NAI V5</b></li><li class="tile t-same" style="--i:1"><span class="no">02</span><b>SUNO</b></li><li class="tile t-same" style="--i:2"><span class="no">03</span><b>BOT RP PLAY</b></li><li class="tile t-same" style="--i:3"><span class="no">04</span><b><a class="xh" href="https://www.youtube.com/@bj-xeno" target="_blank" rel="noopener">YOUTUBE</a></b></li><li class="tile t-same" style="--i:4"><span class="no">05</span><b>Caveduck / moAri / teapot</b></li></ul>
+    </section>
+  </main>
+  <nav class="tabbar" aria-label="화면">
+    <button class="tab on" data-go="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11L12 3.500 20.500 11v8.500a1 1 0 0 1-1 1H15v-6H9v6H4.500a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+    <button class="tab" data-go="character" hidden style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.800 3.700-6 7-6s6.200 2.200 7 6"/></svg><span>Char</span></button>
+    <button class="tab" data-go="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>Field</span></button>
+    <button class="tab" data-go="dislike"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.500 6.500l11 11"/></svg><span>Dislike</span></button>
+  </nav>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 보기" aria-hidden="true">
+    <figure class="lb-card" id="lb-card">
+      <div class="lb-grab" aria-hidden="true"></div>
+      <div class="lb-frame"><img class="lb-img" id="lb-img" alt="" draggable="false"><ul class="lb-chat" id="lb-chat" aria-label="대화"></ul></div>
+      <figcaption class="lb-cap"><span class="lb-k" id="lb-k"></span><span class="lb-t" id="lb-t"></span><button type="button" class="lb-x" id="lb-x" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></figcaption>
+    </figure>
+  </div>
 <div id="shield" aria-hidden="true"></div>
 <script src="app.js"></script>
 </body>
