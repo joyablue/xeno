@@ -260,7 +260,7 @@
   var st = btn.querySelector(".bgm-s"), a = null, on = false, resume = false, KEY = "bgm-off";
   function paint() { btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.setAttribute("aria-label", on ? "배경음 끄기" : "배경음 켜기"); st.textContent = on ? "ON" : "OFF"; }
   function save(off) { try { localStorage.setItem(KEY, off ? "1" : "0"); } catch (e) {} }
-  function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function saved() { return null; } /* always start ON */
   function ensure(src) { if (!a) { a = new Audio(src || "songs/rain.mp3"); a.loop = true; a.volume = 0.6; a.preload = "auto"; } return a; }
   function start(quiet) {
     var p; try { p = ensure().play(); } catch (e) { p = null; }
