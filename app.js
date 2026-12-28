@@ -128,7 +128,7 @@
   var ctx = c.getContext("2d");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var W = 0, H = 0, D = 1, base, red, cyan, grain, lines, vig;
-  var nm = document.getElementById("nm"), seen = -1, petals = [], drop = 0, then = 0;
+  var nm = document.getElementById("nm"), seen = -1;
   var next = 0, end = 0, tick = 0, last = 0, cuts = [], power = 0;
   function sheet(w, h) { var k = document.createElement("canvas"); k.width = w; k.height = h; return k; }
   function tint(src, col) {
@@ -213,26 +213,6 @@
         c: Math.random() < 0.28 ? (Math.random() < 0.5 ? "rgba(190,10,70,.34)" : "rgba(70,30,150,.36)") : "" });
     }
   }
-  /* wilted petals: one or two at a time */
-  function fall(now) {
-    var dt = Math.min(0.06, (now - then) / 1000 || 0); then = now;
-    if (!drop) drop = now + 1500;
-    if (now > drop && petals.length < 3) {
-      petals.push({ x: W * (0.15 + Math.random() * 0.85), y: -20 * D, r: (11 + Math.random() * 7) * D, v: (34 + Math.random() * 22) * D, p: Math.random() * 6.3, a: Math.random() * 6.3, s: 0.5 + Math.random() * 0.7, c: Math.random() < 0.5 ? "#7d1734" : "#5a1029" });
-      drop = now + 1800 + Math.random() * 3200;
-    }
-    petals = petals.filter(function (q) { return q.y < H + 30 * D; });
-    petals.forEach(function (q) {
-      q.p += dt * q.s * 1.7; q.a += dt * q.s * 0.9; q.y += q.v * dt * (0.75 + 0.35 * Math.cos(q.p * 2)); q.x += (Math.sin(q.p) * 26 - 7) * D * dt;
-      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a); ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(q.p * 0.9)));
-      ctx.beginPath(); ctx.moveTo(-q.r, 0); ctx.bezierCurveTo(-q.r * 0.7, -q.r, q.r * 0.6, -q.r * 1.05, q.r, -q.r * 0.25);
-      ctx.quadraticCurveTo(q.r * 0.72, 0, q.r, q.r * 0.3); ctx.bezierCurveTo(q.r * 0.5, q.r * 0.95, -q.r * 0.7, q.r * 0.8, -q.r, 0); ctx.closePath();
-      ctx.shadowColor = "rgba(20,0,12,.55)"; ctx.shadowBlur = 7 * D; ctx.shadowOffsetY = 4 * D;
-      ctx.fillStyle = q.c; ctx.fill(); ctx.shadowColor = "transparent";
-      ctx.strokeStyle = "rgba(235,140,165,.5)"; ctx.lineWidth = D; ctx.beginPath(); ctx.moveTo(-q.r * 0.8, 0); ctx.quadraticCurveTo(0, -q.r * 0.3, q.r * 0.65, -q.r * 0.1); ctx.stroke();
-      ctx.restore();
-    });
-  }
   function draw(now, on) {
     ctx.fillStyle = "#1a0614"; ctx.fillRect(0, 0, W, H);
     photo((on ? 4.5 * power : 1.3) * D, 0);
@@ -241,7 +221,6 @@
       var ty = ((now / 7000) % 1.3 - 0.15) * H;
       band({ y: Math.round(ty), h: Math.round(9 * D), x: 5 * D, s: 3.5 * D, c: "rgba(150,110,140,.16)" });
     }
-    fall(now);
     ctx.fillStyle = lines; ctx.fillRect(0, 0, W, H);
     var ox = reduce ? 0 : Math.floor(Math.random() * 180), oy = reduce ? 0 : Math.floor(Math.random() * 180);
     ctx.globalCompositeOperation = "overlay";
