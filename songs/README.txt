@@ -1,1 +1,1 @@
-Put rain.mp3 in this folder
+이 폴더에 rain.mp3 를 넣어 주세요.

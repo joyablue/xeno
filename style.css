@@ -748,3 +748,42 @@ button.chip:focus-visible{outline:2px solid #1b1a24;outline-offset:2px}
 .lovecard b{font-size:16px;font-weight:500;letter-spacing:.03em;line-height:1.2}
 .lovecard .la{flex:none;width:18px;height:18px;fill:none;stroke:#d83a5e;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.lovecard .hrt{animation:hbeat 1.3s ease-in-out infinite!important}}
+
+.tng{transform-box:fill-box;transform-origin:100% 0%;animation:tng 2.6s ease-in-out infinite}
+@keyframes tng{0%,55%,100%{transform:scaleX(1)}62%{transform:scaleX(.15)}70%{transform:scaleX(1)}78%{transform:scaleX(.15)}86%{transform:scaleX(1)}}
+
+.who p.hdl{opacity:1;color:#fff}
+.who p.hdl .xh{font-weight:400;text-shadow:0 0 3px rgba(12,14,26,.75),0 1px 8px rgba(12,14,26,.7)}
+.who h1{text-shadow:0 1px 10px rgba(12,14,26,.5)}
+
+.cover::before{display:none}
+.cover{background:#1a0614}
+
+/* rose */
+.rh{transform-box:view-box;transform-origin:34px 16px;animation:rh 4.2s ease-in-out infinite}
+@keyframes rh{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-9deg)}}
+.rp{transform-box:fill-box;transform-origin:50% 50%;animation:rp 4.2s ease-in infinite}
+@keyframes rp{0%{transform:translate(4px,-12px) rotate(-30deg);opacity:0}15%{opacity:1}55%{transform:translate(-3px,1px) rotate(25deg);opacity:1}85%,100%{transform:translate(2px,13px) rotate(80deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rh{animation:rh 4.2s ease-in-out infinite!important}.rp{animation:rp 4.2s ease-in infinite!important}}
+
+/* rainbow line */
+.cover::before,#field .title::after,#dislike .title::after{background:linear-gradient(90deg,#ffb27a,#ffe27a,#a8ecb0,#9cc8ff,#cfb0ff,#ffb3dc,#ffb27a,#ffe27a,#a8ecb0,#9cc8ff,#cfb0ff,#ffb3dc,#ffb27a) 0 0/200% 100%;animation:rbw 9s linear infinite}
+#field .title::after,#dislike .title::after{content:"";display:block;height:3px;margin-top:22px;border-radius:3px}
+#field .tiles,#dislike .tiles{margin-top:0;border-top:0}
+@keyframes rbw{to{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){.cover::before,#field .title::after,#dislike .title::after{animation:rbw 9s linear infinite!important}}
+.cover::before{content:"";display:block;position:absolute;inset:auto 0 0 0;width:auto;height:3px;z-index:4;opacity:1;transform:none;mix-blend-mode:normal;pointer-events:none}
+
+/* name glitch, page-change glitch */
+#nm{position:relative;width:max-content}
+#nm::before,#nm::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none;text-shadow:none}
+#nm.gl{text-shadow:-2px 0 rgba(0,214,230,.85),2px 0 rgba(255,20,80,.85)}
+#nm.gl::before,#nm.gl::after{opacity:1;color:#fff}
+#nm.gl::before{transform:translateX(var(--x));clip-path:inset(var(--a) 0 calc(82% - var(--a)) 0);text-shadow:-3px 0 #ff1450}
+#nm.gl::after{transform:translateX(calc(var(--x) * -1.2));clip-path:inset(var(--b) 0 calc(88% - var(--b)) 0);text-shadow:3px 0 #00d6e6}
+.zap{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}
+.zap i{position:absolute;display:block}
+
+/* name typeface: Bodoni Moda Italic (OFL), only the letters X E N O */
+@font-face{font-family:"XenoBodoni";src:url(data:font/woff2;base64,d09GMgABAAAAAAPkABAAAAAAB0wAAAOIAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmA/U1RBVFYARBEICoNQgxUBNgIkAxQLDAAEIAWERAcgDAcb7wVRFJGi+EjIyfBaKSFEKYPpiTaUOIr/4nlqjPb+CqKWNDIdKqWqNhqRiifRdBGLeLyh4QkSHpnZ//3O/mYh5jFLqJjTZguli+mz9CXy/07lOwrmBTT5GPEgzmlJN8+Ja5FUi8XStNQi0M0VKCDVduHy9MPYMUk7Sd4bewHBLEAR0UQwwyp+0O68khqw0GAMAIIZtghgRG1nd1jAlODBIqdb24v+6fRFbdu455LZxYryTFQJAG4cPHA6CBsuV8O0t/8fcn1dxUCgXukfsI6xiGkqFjHGVkbH1DoeNc7tkzJU5QATyFFXTLGAHwSZZSYiZFG+IgrpAgrVVkY0EzuBaaYp2KNcwxgTl91sPBu7xiYIQGQM9qCDGZgPnAfeAZpcbIqpbfqc6VPblLZgacN1K2uDdY8Nsp9440a9dUPnjevXrayQtYdlfXbIuaGXt+193cMjW7AxWCGLDLWKCc/R8Ds3wGf2XLsGw27efFg38QZINPw6ZTXhqg/DCMOxQj55zdsje+Af+ZZuayYL8uWup+8+kD88nuwdv0+k29tnCJEcN+tnldWvpSw8cSKZmEiDK+qdsgh3eJmvS6f/WkO7/jjJaZ8P2dhloOlH25W7qEN/Gui6+mMxdiHniaPL7N1nyHdX07sZ13aTWwQEzm8tfb+ubQ5d/vfa/q/csJmPhw19t/LSWMUb19BFa/q1LhWO3MDdy/3Z7y9L8xycIBVkFDYsFIzYKL1X+HPAXyYJWaZshXN49F3A3+5WZwB5SHBwdlb0Uc+TSpKVu3u+08gTrc8iG5+VnyD7CAAEQEEFD4Nulbfbp3yzqOYXAXh/1mEKAF/npkr+l//7YvHA/KdZMUUB4U/6U38wxJ/KjfrdN/iU3ibw7fZY3Z+P/f0heX8zFkLobjN3lpkAgCqY5RJjadPxDDgQSxyCYpZJqHa5D82muEG3IknMFBtSw0o1K2ehWZYR0M0yCbNMy7V4i9jkpmwqar20KAkpBosScSewGh9x+SwqYkkoUQ+X9hHAKmi12Ikjyp/PpMdIqWjpYAG15xg1nSThwklQLp6eUBgRFYVwlJIYR4fR0lfmKSF5gEITvdR2MXyZdQJXi1qIEZCjRKKEiRAhVnJ7IggeA2lVF0JlrK0HyVQdbleL0gHWOGlLrh736cVyaqyWFpDDzTxOpMj450pxxCg9BWPGX8YNUdD4KOPCRLsIAAAA) format("woff2");font-style:italic;font-weight:500;font-display:block}
+.who h1#nm{font-family:"XenoBodoni","Bodoni Moda",var(--serif);font-style:italic;font-weight:500;font-size:48px;line-height:1;letter-spacing:-.02em;margin-left:3px}
