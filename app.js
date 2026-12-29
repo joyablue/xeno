@@ -136,21 +136,32 @@
     g.drawImage(src, 0, 0); g.globalCompositeOperation = "multiply"; g.fillStyle = col; g.fillRect(0, 0, k.width, k.height);
     return k;
   }
+  /* several photos; one is used only once it has fully arrived */
+  var pics = [{ el: img, ink: 0.3 }], pic = 0;
+  (img.getAttribute("data-next") || "").split(" ").forEach(function (u) { if (u) { var n = new Image(); n.src = u; pics.push({ el: n, ink: 0.35 }); } });
+  function ready(p) { return p.el.complete && p.el.naturalWidth > 0; }
+  function develop(p) {
+    var iw = p.el.naturalWidth, ih = p.el.naturalHeight, s = Math.max(W / iw, H / ih);
+    var bw = Math.round(iw * s), bh = Math.round(ih * s), k = sheet(bw, bh), g = k.getContext("2d");
+    g.drawImage(p.el, 0, 0, bw, bh);
+    var raw = sheet(bw, bh); raw.getContext("2d").drawImage(k, 0, 0);
+    g.globalCompositeOperation = "multiply"; g.globalAlpha = p.ink; g.drawImage(raw, 0, 0); g.globalAlpha = 1;
+    g.fillStyle = "#f6eef4"; g.fillRect(0, 0, bw, bh);
+    g.globalCompositeOperation = "lighten"; g.fillStyle = "#22081a"; g.fillRect(0, 0, bw, bh);
+    p.red = tint(k, "#ff0000"); p.cyan = tint(k, "#00ffff"); p.width = bw; p.height = bh; p.done = true;
+  }
+  function pick(n) {
+    if (!ready(pics[n])) return false;
+    if (!pics[n].done) develop(pics[n]);
+    pic = n; base = pics[n]; red = base.red; cyan = base.cyan;
+    return true;
+  }
+  function reset() { base = null; pics.forEach(function (p) { p.done = false; }); }
   function build() {
-    if (!img.naturalWidth || !c.clientWidth || !c.clientHeight) return false;
+    if (!ready(pics[0]) || !c.clientWidth || !c.clientHeight) return false;
     D = Math.min(2, window.devicePixelRatio || 1);
     W = c.width = Math.round(c.clientWidth * D); H = c.height = Math.round(c.clientHeight * D);
-    var iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(W / iw, H / ih);
-    var bw = Math.round(iw * s), bh = Math.round(ih * s);
-    base = sheet(bw, bh);
-    var g = base.getContext("2d");
-    g.drawImage(img, 0, 0, bw, bh);
-    /* wine-dark grade */
-    var raw = sheet(bw, bh); raw.getContext("2d").drawImage(base, 0, 0);
-    g.globalCompositeOperation = "multiply"; g.globalAlpha = 0.75; g.drawImage(raw, 0, 0); g.globalAlpha = 1;
-    g.fillStyle = "#f1e6ee"; g.fillRect(0, 0, bw, bh);
-    g.globalCompositeOperation = "lighten"; g.fillStyle = "#2b0a20"; g.fillRect(0, 0, bw, bh);
-    red = tint(base, "#ff0000"); cyan = tint(base, "#00ffff");
+    if (!pick(pic)) pick(0);
     grain = sheet(180, 180);
     var gg = grain.getContext("2d"), d = gg.createImageData(180, 180);
     for (var i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 34; }
@@ -161,19 +172,24 @@
     vig.addColorStop(0, "rgba(20,0,16,0)"); vig.addColorStop(1, "rgba(20,0,16,.62)");
     return true;
   }
-  /* camera shots: [seconds, from x, y, zoom, to x, y, zoom] in picture fractions */
+  /* camera shots: [seconds, from x, y, zoom, to x, y, zoom, photo] in picture fractions */
   var shots = [
-    [7.0, 0.52, 0.50, 1.06, 0.54, 0.45, 1.34],
-    [4.6, 0.50, 0.50, 1.95, 0.60, 0.42, 1.72],
-    [4.4, 0.33, 0.76, 1.55, 0.42, 0.66, 1.75],
-    [6.4, 0.56, 0.47, 1.60, 0.53, 0.50, 1.06]
+    [2.8, 0.40, 0.50, 1.06, 0.40, 0.48, 1.22, 0], [2.0, 0.38, 0.49, 1.90, 0.40, 0.47, 1.74, 0],
+    [2.8, 0.53, 0.46, 1.05, 0.54, 0.36, 1.20, 1], [2.0, 0.56, 0.22, 2.00, 0.55, 0.21, 1.84, 1],
+    [2.8, 0.70, 0.46, 1.05, 0.70, 0.34, 1.20, 2], [2.0, 0.70, 0.28, 2.00, 0.70, 0.26, 1.84, 2],
+    [2.8, 0.71, 0.46, 1.05, 0.72, 0.34, 1.20, 3], [2.0, 0.75, 0.25, 2.00, 0.75, 0.24, 1.84, 3],
+    [2.0, 0.18, 0.59, 1.58, 0.21, 0.53, 1.48, 0], [2.0, 0.79, 0.70, 1.70, 0.76, 0.68, 1.54, 0],
+    [2.0, 0.47, 0.40, 1.64, 0.48, 0.35, 1.54, 1], [2.4, 0.54, 0.36, 1.26, 0.53, 0.48, 1.06, 1],
+    [2.0, 0.82, 0.16, 2.30, 0.79, 0.20, 2.10, 2], [2.4, 0.71, 0.26, 1.50, 0.70, 0.30, 1.28, 2],
+    [2.0, 0.10, 0.82, 2.20, 0.12, 0.78, 2.00, 3], [2.4, 0.74, 0.28, 1.45, 0.72, 0.40, 1.08, 3]
   ];
-  var calm = [[14, 0.53, 0.50, 1.05, 0.54, 0.47, 1.16], [14, 0.54, 0.47, 1.16, 0.53, 0.50, 1.05]];
+  var calm = [[6, 0.40, 0.50, 1.05, 0.40, 0.48, 1.12, 0], [6, 0.53, 0.44, 1.04, 0.54, 0.40, 1.11, 1], [6, 0.70, 0.44, 1.04, 0.70, 0.38, 1.11, 2], [6, 0.71, 0.44, 1.04, 0.72, 0.38, 1.11, 3]];
   var shot = 0, born = 0, cam = { x: 0, y: 0, z: 1, r: 0 };
   function aim(now) {
     var list = reduce ? calm : shots, cut = false;
     if (!born) born = now;
-    if (now - born > list[shot][0] * 1000) { shot = (shot + 1) % list.length; born = now; cut = !reduce; }
+    if (now - born > list[shot][0] * 1000) { shot = (shot + 1) % list.length; born = now; cut = true; }
+    if (list[shot][7] !== pic && !pick(list[shot][7])) { shot = 0; pick(0); }
     var q = list[shot], t = Math.min(1, (now - born) / (q[0] * 1000));
     t = t * t * (3 - 2 * t) * 0.6 + t * 0.4;
     var hand = reduce ? 0 : D, z = q[3] + (q[6] - q[3]) * t;
@@ -249,7 +265,10 @@
     }
     draw(now, on);
   }
-  window.addEventListener("resize", function () { if (Math.round(c.clientWidth * D) !== W || Math.round(c.clientHeight * D) !== H) base = null; });
+  window.addEventListener("resize", function () { if (Math.round(c.clientWidth * D) !== W || Math.round(c.clientHeight * D) !== H) reset(); });
+  /* phones may drop hidden drawings while the page is in the background */
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) reset(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) reset(); });
   requestAnimationFrame(step);
 })();
 
@@ -279,7 +298,7 @@
   }
   var now = "";
   function show(id) {
-    if (!/^(home|field|dislike)$/.test(id) || !document.getElementById(id)) id = "home";
+    if (!/^(home|chars|field|dislike|prompt)$/.test(id) || !document.getElementById(id)) id = "home";
     if (now && now !== id) zap();
     now = id;
     for (var i = 0; i < screens.length; i++) screens[i].classList.toggle("on", screens[i].id === id);
@@ -455,4 +474,162 @@
       } else flash(fallback(s));
     });
   });
+})();
+
+/* character pages: swipe sideways, names stay in step */
+(function () {
+  var box = document.getElementById("cpw"), bs = document.querySelectorAll("[data-cp]"), cur = 0, aimed = -1, wait = 0;
+  if (!box || !bs.length) return;
+  var ps = box.children, calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function mark(n) {
+    cur = n;
+    for (var i = 0; i < bs.length; i++) {
+      var on = i === n;
+      bs[i].setAttribute("aria-selected", on ? "true" : "false"); bs[i].tabIndex = on ? 0 : -1;
+      ps[i].setAttribute("aria-hidden", on ? "false" : "true"); ps[i].querySelector(".yp").tabIndex = on ? 0 : -1;
+    }
+  }
+  function spot(n) { return ps[n].offsetLeft - ps[0].offsetLeft; }
+  function near() { var b = 0; for (var i = 1; i < ps.length; i++) if (Math.abs(spot(i) - box.scrollLeft) < Math.abs(spot(b) - box.scrollLeft)) b = i; return b; }
+  function go(n, how) { aimed = n; mark(n); box.scrollTo({ left: spot(n), behavior: how || (calm ? "auto" : "smooth") }); clearTimeout(wait); wait = setTimeout(function () { aimed = -1; }, 700); }
+  box.addEventListener("scroll", function () { if (!box.clientWidth) return; var n = near(); if (aimed < 0) { if (n !== cur) mark(n); } else if (n === aimed && Math.abs(spot(n) - box.scrollLeft) < 2) aimed = -1; }, { passive: true });
+  box.addEventListener("touchstart", function () { aimed = -1; }, { passive: true });
+  for (var i = 0; i < bs.length; i++) (function (k) {
+    bs[k].addEventListener("click", function () { go(k); });
+    bs[k].addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { var n = (k + d + bs.length) % bs.length; go(n); bs[n].focus(); }
+    });
+  })(i);
+  /* mouse drag on a computer */
+  var from = null, left = 0, moved = false;
+  box.addEventListener("mousedown", function (e) { if (e.button) return; from = e.clientX; left = box.scrollLeft; moved = false; aimed = -1; });
+  window.addEventListener("mousemove", function (e) {
+    if (from === null) return;
+    if (!moved && Math.abs(e.clientX - from) > 6) { moved = true; box.classList.add("drag"); }
+    if (moved) box.scrollLeft = left - (e.clientX - from);
+  });
+  window.addEventListener("mouseup", function (e) {
+    if (from === null) return;
+    var d = e.clientX - from; from = null;
+    if (!moved) return;
+    var start = 0; for (var i = 1; i < ps.length; i++) if (Math.abs(spot(i) - left) < Math.abs(spot(start) - left)) start = i;
+    go(Math.max(0, Math.min(ps.length - 1, start + (d < -50 ? 1 : d > 50 ? -1 : 0))));
+    setTimeout(function () { box.classList.remove("drag"); moved = false; }, calm ? 0 : 420);
+  });
+  box.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  /* hidden pages lose their scroll position: put it back */
+  function back() { if (box.clientWidth) go(cur, "auto"); }
+  window.addEventListener("hashchange", function () { requestAnimationFrame(back); });
+  window.addEventListener("resize", back);
+  mark(0);
+})();
+
+/* prompt board: everyone reads, the owner writes (Supabase) */
+(function () {
+  var URL_ = "https://qhoefqwdvrzszogtttdy.supabase.co/rest/v1/", KEY = "sb_publishable_z0jLIUCttdAmDpyT6Ux-_w_exS5w1hU";
+  var sec = document.getElementById("prompt"), box = document.getElementById("pmb");
+  if (!sec || !box) return;
+  /* the page blocks selecting and copying elsewhere; allow it here */
+  ["selectstart", "copy", "cut", "contextmenu"].forEach(function (n) { sec.addEventListener(n, function (e) { e.stopPropagation(); }); });
+  var token = null, posts = null, view = "list", editing = null, note = "", loading = false;
+  try { token = localStorage.getItem("xeno-prompt"); } catch (e) {}
+  function keep(t) { token = t; try { if (t) localStorage.setItem("xeno-prompt", t); else localStorage.removeItem("xeno-prompt"); } catch (e) {} }
+  var words = { locked: "여러 번 틀려서 잠겼어요. 10분 뒤에 다시 해 주세요.", pass: "비밀번호가 맞지 않아요.", code: "설정 코드가 맞지 않거나 이미 쓴 코드예요.", short: "비밀번호는 8자 이상으로 정해 주세요.", length: "제목은 120자, 내용은 20,000자까지 쓸 수 있어요.", session: "로그인이 풀렸어요. 다시 로그인해 주세요.", gone: "이미 지워진 글이에요.", net: "연결이 안 돼요. 인터넷을 확인하고 다시 해 주세요." };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function btn(cls, text, fn) { var b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function call(name, body) {
+    return fetch(URL_ + "rpc/" + name, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return { ok: false, error: "net" }; });
+  }
+  function load() {
+    if (loading) return; loading = true;
+    fetch(URL_ + "prompts?select=id,title,body,created_at&order=created_at.desc&limit=200", { headers: { apikey: KEY } })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { posts = d; loading = false; if (view === "list") draw(); }, function () { loading = false; if (!posts) posts = false; if (view === "list") draw(); });
+  }
+  function copy(s, b) {
+    function done(ok) { b.textContent = ok ? "복사됐어요" : "복사 실패"; setTimeout(function () { b.textContent = "복사"; }, 1600); }
+    function old() { var t = el("textarea"); t.value = s; t.style.cssText = "position:fixed;top:0;left:0;opacity:0"; sec.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); done(ok); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function () { done(true); }, old); else old();
+  }
+  function day(t) { var d = new Date(t); return d.getFullYear() + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + ("0" + d.getDate()).slice(-2); }
+  function card(p) {
+    var c = el("article", "pmb-card"), top = el("div", "pmb-top");
+    top.appendChild(el("h3", "", p.title)); top.appendChild(el("time", "", day(p.created_at)));
+    var body = el("p", "pmb-body", p.body), acts = el("div", "pmb-acts");
+    c.appendChild(top); c.appendChild(body);
+    var cb = btn("pmb-main", "복사", function () { copy(p.body, cb); }); acts.appendChild(cb);
+    var more = btn("", "더 보기", function () { var o = c.classList.toggle("open"); more.textContent = o ? "접기" : "더 보기"; more.setAttribute("aria-expanded", o ? "true" : "false"); });
+    acts.appendChild(more);
+    if (token) {
+      acts.appendChild(btn("pmb-right", "수정", function () { editing = p; go("edit"); }));
+      var sure = 0, del = btn("pmb-del", "삭제", function () {
+        if (!sure) { sure = setTimeout(function () { sure = 0; del.textContent = "삭제"; }, 3000); del.textContent = "정말 삭제할까요?"; return; }
+        clearTimeout(sure); del.disabled = true;
+        call("prompt_delete", { token: token, post_id: p.id }).then(function (r) { if (r.ok) { posts = posts.filter(function (q) { return q.id !== p.id; }); note = "지웠어요."; draw(); } else fail(r.error); });
+      });
+      acts.appendChild(del);
+    }
+    c.appendChild(acts);
+    requestAnimationFrame(function () { if (body.scrollHeight <= body.clientHeight + 2) more.hidden = true; });
+    return c;
+  }
+  function fail(code) { if (code === "session") { keep(null); note = words.session; go("login"); } else { note = words[code] || words.net; go(view); } }
+  function go(v) { view = v; draw(); if (sec.classList.contains("on")) sec.parentNode.scrollTop = 0; }
+  function field(label, type, name, val, hint) {
+    var l = el("label", "pmb-field"); l.appendChild(el("span", "", label));
+    var i = el(type === "area" ? "textarea" : "input"); if (type !== "area") i.type = type; else i.rows = 11;
+    i.name = name; if (val) i.value = val; if (hint) i.autocomplete = hint; l.appendChild(i); l.input = i; return l;
+  }
+  function form(title, fields, send, act) {
+    var f = el("form", "pmb-form"); f.appendChild(el("h3", "", title));
+    fields.forEach(function (x) { f.appendChild(x); });
+    var m = el("p", "pmb-err", note); m.setAttribute("role", "alert"); note = ""; f.appendChild(m);
+    var row = el("div", "pmb-acts"), ok = el("button", "pmb-main", send); ok.type = "submit"; row.appendChild(ok);
+    row.appendChild(btn("", "취소", function () { go("list"); })); f.appendChild(row);
+    f.addEventListener("submit", function (e) { e.preventDefault(); if (ok.disabled) return; ok.disabled = true; m.textContent = ""; act(function (t) { m.textContent = t; ok.disabled = false; }); });
+    return f;
+  }
+  function draw() {
+    box.textContent = "";
+    if (view === "login") {
+      var pw = field("비밀번호", "password", "password", "", "current-password");
+      box.appendChild(form("주인 로그인", [pw], "로그인", function (bad) {
+        call("prompt_login", { pass: pw.input.value }).then(function (r) { if (r.ok) { keep(r.token); go("list"); } else bad(words[r.error] || words.net); });
+      }));
+      box.appendChild(btn("pmb-link", "처음이라면 설정 코드로 비밀번호 만들기", function () { go("setup"); })); return;
+    }
+    if (view === "setup") {
+      var c = field("설정 코드", "text", "code", "", "off"), a = field("새 비밀번호 (8자 이상)", "password", "new", "", "new-password"), b = field("새 비밀번호 한 번 더", "password", "again", "", "new-password");
+      box.appendChild(form("비밀번호 만들기", [c, a, b], "만들기", function (bad) {
+        if (a.input.value !== b.input.value) return bad("두 비밀번호가 서로 달라요.");
+        call("prompt_setup", { code: c.input.value.trim().toUpperCase(), new_pass: a.input.value }).then(function (r) { if (r.ok) { keep(r.token); note = "비밀번호를 만들었어요. 이제 글을 쓸 수 있어요."; go("list"); } else bad(words[r.error] || words.net); });
+      })); return;
+    }
+    if (view === "edit") {
+      var p = editing, t = field("제목", "text", "title", p ? p.title : "", "off"), x = field("내용", "area", "body", p ? p.body : "", "off");
+      t.input.maxLength = 120; x.input.maxLength = 20000;
+      box.appendChild(form(p ? "글 수정" : "새 글", [t, x], p ? "저장" : "올리기", function (bad) {
+        if (!t.input.value.trim() || !x.input.value.trim()) return bad("제목과 내용을 모두 써 주세요.");
+        call("prompt_save", { token: token, post_id: p ? p.id : null, post_title: t.input.value, post_body: x.input.value }).then(function (r) {
+          if (!r.ok) return bad(r.error === "session" ? "로그인이 풀렸어요. 내용을 복사해 두고 다시 로그인해 주세요." : words[r.error] || words.net);
+          if (p) posts = (posts || []).map(function (q) { return q.id === p.id ? r.post : q; }); else posts = [r.post].concat(posts || []);
+          note = p ? "저장했어요." : "올렸어요."; go("list");
+        });
+      })); return;
+    }
+    if (token) { var bar = el("div", "pmb-bar"); bar.appendChild(btn("pmb-main", "글쓰기", function () { editing = null; go("edit"); })); bar.appendChild(btn("", "로그아웃", function () { call("prompt_logout", { token: token }); keep(null); draw(); })); box.appendChild(bar); }
+    if (note) { var n = el("p", "pmb-note", note); n.setAttribute("role", "status"); box.appendChild(n); note = ""; }
+    if (posts === null) box.appendChild(el("p", "pmb-note", "불러오는 중이에요."));
+    else if (posts === false) {
+      var here = /claude/i.test(location.hostname);
+      box.appendChild(el("p", "pmb-note", here ? "이 미리보기에서는 글을 불러올 수 없어요. GitHub에 올린 사이트에서 열면 보여요." : "글을 불러오지 못했어요."));
+      if (!here) box.appendChild(btn("pmb-again", "다시 불러오기", function () { posts = null; draw(); load(); }));
+    } else if (!posts.length) box.appendChild(el("p", "pmb-note", "아직 올린 프롬프트가 없어요."));
+    else posts.forEach(function (q) { box.appendChild(card(q)); });
+    if (!token && posts !== false) box.appendChild(btn("pmb-link", "주인 로그인", function () { go("login"); }));
+  }
+  function open() { if (location.hash === "#prompt") { if (view === "list") draw(); load(); } }
+  window.addEventListener("hashchange", open); open();
 })();
