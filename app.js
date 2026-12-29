@@ -657,7 +657,7 @@
       box.appendChild(form("주인 로그인", [pw], "로그인", function (bad) {
         call("prompt_login", { pass: pw.input.value }).then(function (r) { if (r.ok) { keep(r.token); go("list"); } else bad(words[r.error] || words.net); });
       }));
-      box.appendChild(btn("pmb-link", "처음이라면 설정 코드로 비밀번호 만들기", function () { go("setup"); })); return;
+      if (/[?&]setup\b/.test(location.search)) box.appendChild(btn("pmb-link", "설정 코드로 비밀번호 만들기", function () { go("setup"); })); return;
     }
     if (view === "setup") {
       var c = field("설정 코드", "text", "code", "", "off"), a = field("새 비밀번호 (8자 이상)", "password", "new", "", "new-password"), b = field("새 비밀번호 한 번 더", "password", "again", "", "new-password");
