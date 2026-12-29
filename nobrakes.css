@@ -95,3 +95,44 @@ body,.sky,.splash,.app{background:var(--void);color:var(--ink)}
 .nosave p{border-radius:4px;background:var(--bone);color:var(--void);box-shadow:none}
 .bgm-note{position:fixed;z-index:9998;left:50%;bottom:104px;transform:translateX(-50%);max-width:86vw;padding:11px 18px;border-radius:4px;background:var(--bone);color:var(--void);font-size:14px;font-weight:600;opacity:0;visibility:hidden;transition:opacity .2s}
 .bgm-note.on{opacity:1;visibility:visible}
+
+/* pictures carry the pages: tinted cuts for the menu and page heads */
+:root{--tint:#3a6cc6;--wash:rgba(20,52,120,.42)}
+:root.run{--tint:#d3132f;--wash:rgba(130,4,26,.42)}
+.cover{height:calc(100vh - 262px);height:calc(100dvh - 262px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 20px 4px;align-items:stretch}
+.lovecard{grid-column:1/-1;margin:0}
+.stat,a.stat{position:relative;overflow:hidden;align-items:flex-end;height:138px;padding:0 14px 11px;border:0;border-radius:4px;background-color:var(--coal);background-repeat:no-repeat;
+  background-image:linear-gradient(to top,rgba(8,9,12,.86),rgba(8,9,12,0) 62%),linear-gradient(var(--wash),var(--wash)),linear-gradient(var(--tint),var(--tint)),var(--cut);
+  background-size:100% 100%,100% 100%,100% 100%,var(--z);background-position:0 0,0 0,0 0,var(--at);background-blend-mode:normal,normal,color,normal;transition:background-size .5s cubic-bezier(.2,.8,.2,1),transform .2s}
+.stat span{font-size:25px;line-height:1.1}
+.stat>svg{display:none}
+.stat:hover span,.stat:active span{color:var(--bone)}
+.stat:active{transform:scale(.975)}
+.stat:focus-visible{outline:2px solid var(--hot-text);outline-offset:2px}
+.stat[data-go="chars"]{grid-column:1/-1;height:176px;--cut:url(images/ch-bamtori.webp);--z:150% auto;--at:22% 2%}
+.stat[data-go="chars"] span{font-size:38px}
+.stat[data-go="field"]{--cut:url(images/ch-geumtaeyang.webp);--z:260% auto;--at:84% 3%}
+.stat[data-go="dislike"]{--cut:url(images/ch-huindungi.webp);--z:300% auto;--at:33% 52%}
+a.stat{--cut:url(images/ch-bamtori.webp);--z:270% auto;--at:45% 30%}
+.stat[data-go="prompt"]{--cut:url(images/ch-sagwa.webp);--z:240% auto;--at:84% 9%}
+
+.screen.pad{padding-top:206px}
+.screen.pad::before{height:288px;background-color:var(--void);background-repeat:no-repeat;
+  background-image:linear-gradient(to top,var(--void) 3%,rgba(8,9,12,.5) 46%,rgba(8,9,12,.12) 78%,rgba(8,9,12,.55)),linear-gradient(var(--wash),var(--wash)),linear-gradient(var(--tint),var(--tint)),var(--cut);
+  background-size:100% 100%,100% 100%,100% 100%,var(--z);background-position:0 0,0 0,0 0,var(--at);background-blend-mode:normal,normal,color,normal}
+#chars{--cut:url(images/ch-huindungi.webp);--z:210% auto;--at:86% 96%}
+#field{--cut:url(images/ch-geumtaeyang.webp);--z:155% auto;--at:88% 0}
+#dislike{--cut:url(images/ch-huindungi.webp);--z:200% auto;--at:16% 50%}
+#prompt{--cut:url(images/ch-sagwa.webp);--z:165% auto;--at:74% 0}
+.screen.pad .title{font-size:62px}
+#field .title::after,#dislike .title::after,#chars .title::after,#prompt .title::after{height:4px;width:56px;margin-top:14px}
+
+/* lists with a voice */
+.tiles{margin-top:22px}
+.tile,.tile:nth-child(n){padding:16px 0;gap:14px}
+.tiles .tile .no{width:46px;font-family:var(--hit);font-size:34px;line-height:1;letter-spacing:0;color:var(--hot)!important}
+#field .tile b,#field .tile b a{font-family:var(--hit)!important;font-size:25px;letter-spacing:.01em}
+.tiles .tile.t-up b{font-family:var(--hit);font-weight:400;font-size:25px}
+.tiles .tile.t-up .no{color:var(--hot)!important}
+.bgm-s,.bgm.on .bgm-s{color:var(--bone)}.bgm .w1,.bgm .w2{stroke:var(--bone)}.bgm .xx{stroke:var(--bone)}
