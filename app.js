@@ -298,6 +298,7 @@
   }
   var now = "";
   function show(id) {
+    id = id.replace(/^prompt-\d+$/, "prompt");
     if (!/^(home|chars|field|dislike|prompt)$/.test(id) || !document.getElementById(id)) id = "home";
     if (now && now !== id) zap();
     now = id;
@@ -611,20 +612,31 @@
   }
   var NONE = "-"; /* stored when a post has no title */
   function day(t) { var d = new Date(t); return d.getFullYear() + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + ("0" + d.getDate()).slice(-2); }
-  function card(p) {
+  function which() { var m = /^#prompt-(\d+)$/.exec(location.hash); return m ? +m[1] : 0; }
+  var spotY = 0;
+  function tile(p) {
+    var ms = sorted(p), named = p.title !== NONE, t = el("a", "pmb-tile"); t.href = "#prompt-" + p.id;
+    var f = el("span", "pmb-thumb");
+    if (ms.length) { f.appendChild(pic(ms[0], "")); if (ms.length > 1) f.appendChild(el("i", "", "+" + (ms.length - 1))); } else f.appendChild(el("em", "", "글만 있어요"));
+    t.appendChild(f); if (named) t.appendChild(el("b", "", p.title));
+    t.setAttribute("aria-label", (named ? p.title : day(p.created_at) + " 프롬프트") + (ms.length ? ", 사진 " + ms.length + "장" : ""));
+    t.addEventListener("click", function () { spotY = sec.parentNode.scrollTop; });
+    return t;
+  }
+  function detail(p) {
     var c = el("article", "pmb-card"), top = el("div", "pmb-top");
     var named = p.title !== NONE; if (named) top.appendChild(el("h3", "", p.title)); top.appendChild(el("time", "", day(p.created_at)));
     var acts = el("div", "pmb-acts");
     c.appendChild(top);
     var ms = sorted(p);
-    if (ms.length) { var gal = el("div", "pmb-pics" + (ms.length > 1 ? " many" : "")); ms.forEach(function (m, i) { gal.appendChild(pic(m, (named ? p.title + " " : "") + "사진 " + (i + 1))); }); c.appendChild(gal); }
+    if (ms.length) { var gal = el("div", "pmb-pics"); ms.forEach(function (m, i) { gal.appendChild(pic(m, (named ? p.title + " " : "") + "사진 " + (i + 1))); }); c.appendChild(gal); }
     var cb = btn("pmb-main", "프롬프트 복사", function () { copy(p.body, cb); }); if (p.body) acts.appendChild(cb);
     if (token) {
       acts.appendChild(btn("pmb-right", "수정", function () { editing = p; go("edit"); }));
       var sure = 0, del = btn("pmb-del", "삭제", function () {
         if (!sure) { sure = setTimeout(function () { sure = 0; del.textContent = "삭제"; }, 3000); del.textContent = "정말 삭제할까요?"; return; }
         clearTimeout(sure); del.disabled = true;
-        call("prompt_delete", { token: token, post_id: p.id }).then(function (r) { if (r.ok) { posts = posts.filter(function (q) { return q.id !== p.id; }); note = "지웠어요."; draw(); } else fail(r.error); });
+        call("prompt_delete", { token: token, post_id: p.id }).then(function (r) { if (r.ok) { posts = posts.filter(function (q) { return q.id !== p.id; }); note = "지웠어요."; location.replace("#prompt"); } else fail(r.error); });
       });
       acts.appendChild(del);
     }
@@ -702,7 +714,16 @@
         });
       })); return;
     }
-    if (token) { var bar = el("div", "pmb-bar"); bar.appendChild(btn("pmb-main", "글쓰기", function () { editing = null; go("edit"); })); bar.appendChild(btn("", "로그아웃", function () { call("prompt_logout", { token: token }); keep(null); draw(); })); box.appendChild(bar); }
+    var id = which();
+    if (id) {
+      var back = el("a", "pmb-back", "목록"); back.href = "#prompt"; box.appendChild(back);
+      if (posts) {
+        var one = posts.filter(function (q) { return q.id === id; })[0];
+        if (note) { var nn = el("p", "pmb-note", note); nn.setAttribute("role", "status"); box.appendChild(nn); note = ""; }
+        box.appendChild(one ? detail(one) : el("p", "pmb-note", "지워졌거나 없는 글이에요.")); return;
+      }
+    }
+    if (token && !id) { var bar = el("div", "pmb-bar"); bar.appendChild(btn("pmb-main", "글쓰기", function () { editing = null; go("edit"); })); bar.appendChild(btn("", "로그아웃", function () { call("prompt_logout", { token: token }); keep(null); draw(); })); box.appendChild(bar); }
     if (note) { var n = el("p", "pmb-note", note); n.setAttribute("role", "status"); box.appendChild(n); if (posts) note = ""; }
     if (posts === null) box.appendChild(el("p", "pmb-note", "불러오는 중이에요."));
     else if (posts === false) {
@@ -710,11 +731,20 @@
       box.appendChild(el("p", "pmb-note", here ? "이 미리보기에서는 글을 불러올 수 없어요. GitHub에 올린 사이트에서 열면 보여요." : "글을 불러오지 못했어요."));
       if (!here) box.appendChild(btn("pmb-again", "다시 불러오기", function () { posts = null; draw(); load(); }));
     } else if (!posts.length) box.appendChild(el("p", "pmb-note", "아직 올린 프롬프트가 없어요."));
-    else posts.forEach(function (q) { box.appendChild(card(q)); });
+    else { var grid = el("div", "pmb-grid"); posts.forEach(function (q) { grid.appendChild(tile(q)); }); box.appendChild(grid); }
   }
   /* the page title is the way in */
   document.getElementById("pmt").addEventListener("click", function () { if (!token) go(view === "list" ? "login" : "list"); });
-  function open() { if (location.hash === "#prompt") { if (view === "list") draw(); load(); } }
+  var was = "";
+  function open() {
+    var now = location.hash, mine = /^#prompt(-\d+)?$/;
+    if (mine.test(now)) {
+      if (mine.test(was)) view = "list";
+      if (view === "list") { draw(); if (now === "#prompt" && /^#prompt-/.test(was)) sec.parentNode.scrollTop = spotY; }
+      if (!mine.test(was) || !posts) load();
+    }
+    was = now;
+  }
   window.addEventListener("hashchange", open); open();
 })();
 
