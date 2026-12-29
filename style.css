@@ -887,3 +887,6 @@ img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 
 #pmt{appearance:none;border:0;background:none;margin:-12px;padding:12px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #pmt:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+
+.pmb time{margin-left:auto}
+.pmb-top+.pmb-acts{margin-top:12px}

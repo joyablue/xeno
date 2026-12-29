@@ -605,22 +605,20 @@
       .then(function (d) { posts = d; loading = false; if (view === "list") draw(); }, function () { loading = false; if (!posts) posts = false; if (view === "list") draw(); });
   }
   function copy(s, b) {
-    function done(ok) { b.textContent = ok ? "복사됐어요" : "복사 실패"; setTimeout(function () { b.textContent = "복사"; }, 1600); }
+    function done(ok) { b.textContent = ok ? "복사됐어요" : "복사 실패"; setTimeout(function () { b.textContent = "프롬프트 복사"; }, 1600); }
     function old() { var t = el("textarea"); t.value = s; t.style.cssText = "position:fixed;top:0;left:0;opacity:0"; sec.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); done(ok); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function () { done(true); }, old); else old();
   }
+  var NONE = "-"; /* stored when a post has no title */
   function day(t) { var d = new Date(t); return d.getFullYear() + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + ("0" + d.getDate()).slice(-2); }
   function card(p) {
     var c = el("article", "pmb-card"), top = el("div", "pmb-top");
-    top.appendChild(el("h3", "", p.title)); top.appendChild(el("time", "", day(p.created_at)));
-    var body = el("p", "pmb-body", p.body), acts = el("div", "pmb-acts");
+    var named = p.title !== NONE; if (named) top.appendChild(el("h3", "", p.title)); top.appendChild(el("time", "", day(p.created_at)));
+    var acts = el("div", "pmb-acts");
     c.appendChild(top);
     var ms = sorted(p);
-    if (ms.length) { var gal = el("div", "pmb-pics" + (ms.length > 1 ? " many" : "")); ms.forEach(function (m, i) { gal.appendChild(pic(m, p.title + " 사진 " + (i + 1))); }); c.appendChild(gal); }
-    if (p.body) c.appendChild(body);
-    var cb = btn("pmb-main", "복사", function () { copy(p.body, cb); }); if (p.body) acts.appendChild(cb);
-    var more = btn("", "더 보기", function () { var o = c.classList.toggle("open"); more.textContent = o ? "접기" : "더 보기"; more.setAttribute("aria-expanded", o ? "true" : "false"); });
-    acts.appendChild(more);
+    if (ms.length) { var gal = el("div", "pmb-pics" + (ms.length > 1 ? " many" : "")); ms.forEach(function (m, i) { gal.appendChild(pic(m, (named ? p.title + " " : "") + "사진 " + (i + 1))); }); c.appendChild(gal); }
+    var cb = btn("pmb-main", "프롬프트 복사", function () { copy(p.body, cb); }); if (p.body) acts.appendChild(cb);
     if (token) {
       acts.appendChild(btn("pmb-right", "수정", function () { editing = p; go("edit"); }));
       var sure = 0, del = btn("pmb-del", "삭제", function () {
@@ -630,8 +628,7 @@
       });
       acts.appendChild(del);
     }
-    c.appendChild(acts);
-    requestAnimationFrame(function () { if (!p.body || body.scrollHeight <= body.clientHeight + 2) more.hidden = true; });
+    if (acts.children.length) c.appendChild(acts);
     return c;
   }
   function fail(code) { if (code === "session") { keep(null); note = words.session; go("login"); } else { note = words[code] || words.net; go(view); } }
@@ -667,7 +664,7 @@
       })); return;
     }
     if (view === "edit") {
-      var p = editing, t = field("제목", "text", "title", p ? p.title : "", "off"), x = field("내용", "area", "body", p ? p.body : "", "off");
+      var p = editing, t = field("제목 (안 써도 돼요)", "text", "title", p && p.title !== NONE ? p.title : "", "off"), x = field("프롬프트", "area", "body", p ? p.body : "", "off");
       t.input.maxLength = 120; x.input.maxLength = 20000;
       var shots = p ? sorted(p).map(function (m) { return { id: m.id, w: m.w, h: m.h }; }) : [], busy = 0;
       var ph = el("div", "pmb-field"), strip = el("div", "pmb-strip"), info = el("p", "pmb-info"), inp = el("input"), pickB = btn("", "사진 고르기", function () { inp.click(); });
@@ -696,8 +693,8 @@
       show();
       box.appendChild(form(p ? "글 수정" : "새 글", [t, x, ph], p ? "저장" : "올리기", function (bad) {
         if (busy) return bad("사진을 줄이고 있어요. 잠깐만 기다려 주세요.");
-        if (!t.input.value.trim() || (!x.input.value.trim() && !shots.length)) return bad("제목을 쓰고, 내용이나 사진을 넣어 주세요.");
-        call("prompt_post", { token: token, post_id: p ? p.id : null, post_title: t.input.value, post_body: x.input.value,
+        if (!x.input.value.trim() && !shots.length) return bad("프롬프트나 사진을 넣어 주세요.");
+        call("prompt_post", { token: token, post_id: p ? p.id : null, post_title: t.input.value.trim() || NONE, post_body: x.input.value,
           keep_images: shots.filter(function (s) { return s.id; }).map(function (s) { return s.id; }),
           new_images: shots.filter(function (s) { return s.data; }).map(function (s) { return { mime: s.mime, data: s.data, w: s.w, h: s.h }; }) }).then(function (r) {
           if (!r.ok) return bad(r.error === "session" ? "로그인이 풀렸어요. 내용을 복사해 두고 다시 로그인해 주세요." : words[r.error] || words.net);
