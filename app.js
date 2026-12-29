@@ -654,7 +654,7 @@
     box.textContent = "";
     if (view === "login") {
       var pw = field("비밀번호", "password", "password", "", "current-password");
-      box.appendChild(form("주인 로그인", [pw], "로그인", function (bad) {
+      box.appendChild(form("로그인", [pw], "로그인", function (bad) {
         call("prompt_login", { pass: pw.input.value }).then(function (r) { if (r.ok) { keep(r.token); go("list"); } else bad(words[r.error] || words.net); });
       }));
       if (/[?&]setup\b/.test(location.search)) box.appendChild(btn("pmb-link", "설정 코드로 비밀번호 만들기", function () { go("setup"); })); return;
@@ -714,8 +714,9 @@
       if (!here) box.appendChild(btn("pmb-again", "다시 불러오기", function () { posts = null; draw(); load(); }));
     } else if (!posts.length) box.appendChild(el("p", "pmb-note", "아직 올린 프롬프트가 없어요."));
     else posts.forEach(function (q) { box.appendChild(card(q)); });
-    if (!token && posts !== false) box.appendChild(btn("pmb-link", "주인 로그인", function () { go("login"); }));
   }
+  /* the page title is the way in */
+  document.getElementById("pmt").addEventListener("click", function () { if (!token) go(view === "list" ? "login" : "list"); });
   function open() { if (location.hash === "#prompt") { if (view === "list") draw(); load(); } }
   window.addEventListener("hashchange", open); open();
 })();

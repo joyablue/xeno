@@ -884,3 +884,6 @@ img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 .nosave.on{opacity:1;visibility:visible;transition:opacity .2s ease}
 .nosave p{margin:0;padding:26px 30px;border-radius:20px;background:#fff;color:#1b1a24;font-size:18px;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 18px 50px rgba(10,6,20,.35);transform:scale(.92);transition:transform .28s cubic-bezier(.2,.9,.2,1)}
 .nosave.on p{transform:none}
+
+#pmt{appearance:none;border:0;background:none;margin:-12px;padding:12px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#pmt:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
