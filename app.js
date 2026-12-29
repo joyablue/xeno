@@ -535,16 +535,72 @@
   var token = null, posts = null, view = "list", editing = null, note = "", loading = false;
   try { token = localStorage.getItem("xeno-prompt"); } catch (e) {}
   function keep(t) { token = t; try { if (t) localStorage.setItem("xeno-prompt", t); else localStorage.removeItem("xeno-prompt"); } catch (e) {} }
-  var words = { locked: "여러 번 틀려서 잠겼어요. 10분 뒤에 다시 해 주세요.", pass: "비밀번호가 맞지 않아요.", code: "설정 코드가 맞지 않거나 이미 쓴 코드예요.", short: "비밀번호는 8자 이상으로 정해 주세요.", length: "제목은 120자, 내용은 20,000자까지 쓸 수 있어요.", session: "로그인이 풀렸어요. 다시 로그인해 주세요.", gone: "이미 지워진 글이에요.", net: "연결이 안 돼요. 인터넷을 확인하고 다시 해 주세요." };
+  var words = { locked: "여러 번 틀려서 잠겼어요. 10분 뒤에 다시 해 주세요.", pass: "비밀번호가 맞지 않아요.", code: "설정 코드가 맞지 않거나 이미 쓴 코드예요.", short: "비밀번호는 8자 이상으로 정해 주세요.", length: "제목은 120자, 내용은 20,000자까지 쓸 수 있어요.", session: "로그인이 풀렸어요. 다시 로그인해 주세요.", gone: "이미 지워진 글이에요.", image: "사진을 저장하지 못했어요. 다른 사진으로 해 주세요.", many: "사진은 한 글에 6장까지 올릴 수 있어요.", net: "연결이 안 돼요. 인터넷을 확인하고 다시 해 주세요." };
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function btn(cls, text, fn) { var b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
   function call(name, body) {
     return fetch(URL_ + "rpc/" + name, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return { ok: false, error: "net" }; });
   }
+  /* photos: redrawn small on this device, so nothing but the picture is ever sent */
+  var SIDE = 1200, GOAL = 300 * 1024, MOST = 6;
+  function bare(u) { /* keep picture data only */
+    var out = [], i, n, tag;
+    if (u[0] === 0x52 && u[1] === 0x49) { /* WebP */
+      for (i = 12; i + 8 <= u.length; i += 8 + n + (n & 1)) {
+        tag = String.fromCharCode(u[i], u[i + 1], u[i + 2], u[i + 3]); n = (u[i + 4] | u[i + 5] << 8 | u[i + 6] << 16 | u[i + 7] << 24) >>> 0;
+        if (tag === "VP8 " || tag === "VP8L") {
+          var c = u.subarray(i, i + 8 + n + (n & 1)), w = new Uint8Array(12 + c.length), s = 4 + c.length;
+          w.set([82, 73, 70, 70, s & 255, s >> 8 & 255, s >> 16 & 255, s >>> 24, 87, 69, 66, 80]); w.set(c, 12); return w;
+        }
+      }
+      return null;
+    }
+    if (u[0] !== 0xFF || u[1] !== 0xD8) return null;
+    out.push(u.subarray(0, 2)); i = 2; /* JPEG */
+    while (i + 4 <= u.length && u[i] === 0xFF) {
+      if (u[i + 1] === 0xDA) { out.push(u.subarray(i)); break; }
+      n = 2 + (u[i + 2] << 8 | u[i + 3]);
+      if (!(u[i + 1] >= 0xE1 && u[i + 1] <= 0xEF && u[i + 1] !== 0xEE) && u[i + 1] !== 0xFE) out.push(u.subarray(i, i + n));
+      i += n;
+    }
+    var len = 0, at = 0; out.forEach(function (x) { len += x.length; }); var j = new Uint8Array(len);
+    out.forEach(function (x) { j.set(x, at); at += x.length; }); return j;
+  }
+  function blobOf(cv, type, q) { return new Promise(function (ok) { cv.toBlob(ok, type, q); }); }
+  function shrink(file) {
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { ok([im, u]); }; im.onerror = function () { URL.revokeObjectURL(u); no(); }; im.src = u;
+    }).then(function (x) {
+      var im = x[0], k = Math.min(1, SIDE / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement("canvas");
+      cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k));
+      var g = cv.getContext("2d", { alpha: false }); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(x[1]);
+      function go_(q) {
+        return blobOf(cv, "image/webp", q).then(function (b) { return b && b.type === "image/webp" ? b : blobOf(cv, "image/jpeg", q); })
+          .then(function (b) { if (!b) throw 0; return b.size > GOAL && q > 0.42 ? go_(q - 0.1) : b; });
+      }
+      return go_(0.8).then(function (b) { return b.arrayBuffer(); }).then(function (buf) {
+        var u8 = bare(new Uint8Array(buf)); if (!u8 || u8.length > 740000) throw 0;
+        var s = ""; for (var i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+        return { mime: u8[0] === 0xFF ? "image/jpeg" : "image/webp", data: btoa(s), w: cv.width, h: cv.height, size: u8.length };
+      });
+    });
+  }
+  function src(d) { return /^image\/(webp|jpeg)$/.test(d.mime) ? "data:" + d.mime + ";base64," + d.data : ""; }
+  var got = {};
+  function fetchPic(id) {
+    return got[id] || (got[id] = fetch(URL_ + "prompt_images?select=mime,data&id=eq." + id, { headers: { apikey: KEY } })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d[0]) throw 0; return src(d[0]); }).catch(function () { delete got[id]; return ""; }));
+  }
+  var eye = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { eye.unobserve(e.target); fill(e.target); } }); }, { rootMargin: "400px" }) : null;
+  function fill(im) { fetchPic(im.getAttribute("data-id")).then(function (u) { if (u) im.src = u; else im.alt = "사진을 불러오지 못했어요"; }); }
+  function pic(m, alt) { var im = el("img"); im.alt = alt; im.width = m.w; im.height = m.h; im.draggable = false; im.setAttribute("data-id", m.id); if (eye) eye.observe(im); else fill(im); return im; }
+  function sorted(p) { return (p.prompt_images || []).slice().sort(function (x, y) { return x.pos - y.pos; }); }
   function load() {
     if (loading) return; loading = true;
-    fetch(URL_ + "prompts?select=id,title,body,created_at&order=created_at.desc&limit=200", { headers: { apikey: KEY } })
+    fetch(URL_ + "prompts?select=id,title,body,created_at,prompt_images(id,pos,w,h)&order=created_at.desc&limit=200", { headers: { apikey: KEY } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) { posts = d; loading = false; if (view === "list") draw(); }, function () { loading = false; if (!posts) posts = false; if (view === "list") draw(); });
   }
@@ -558,8 +614,11 @@
     var c = el("article", "pmb-card"), top = el("div", "pmb-top");
     top.appendChild(el("h3", "", p.title)); top.appendChild(el("time", "", day(p.created_at)));
     var body = el("p", "pmb-body", p.body), acts = el("div", "pmb-acts");
-    c.appendChild(top); c.appendChild(body);
-    var cb = btn("pmb-main", "복사", function () { copy(p.body, cb); }); acts.appendChild(cb);
+    c.appendChild(top);
+    var ms = sorted(p);
+    if (ms.length) { var gal = el("div", "pmb-pics" + (ms.length > 1 ? " many" : "")); ms.forEach(function (m, i) { gal.appendChild(pic(m, p.title + " 사진 " + (i + 1))); }); c.appendChild(gal); }
+    if (p.body) c.appendChild(body);
+    var cb = btn("pmb-main", "복사", function () { copy(p.body, cb); }); if (p.body) acts.appendChild(cb);
     var more = btn("", "더 보기", function () { var o = c.classList.toggle("open"); more.textContent = o ? "접기" : "더 보기"; more.setAttribute("aria-expanded", o ? "true" : "false"); });
     acts.appendChild(more);
     if (token) {
@@ -572,7 +631,7 @@
       acts.appendChild(del);
     }
     c.appendChild(acts);
-    requestAnimationFrame(function () { if (body.scrollHeight <= body.clientHeight + 2) more.hidden = true; });
+    requestAnimationFrame(function () { if (!p.body || body.scrollHeight <= body.clientHeight + 2) more.hidden = true; });
     return c;
   }
   function fail(code) { if (code === "session") { keep(null); note = words.session; go("login"); } else { note = words[code] || words.net; go(view); } }
@@ -610,17 +669,44 @@
     if (view === "edit") {
       var p = editing, t = field("제목", "text", "title", p ? p.title : "", "off"), x = field("내용", "area", "body", p ? p.body : "", "off");
       t.input.maxLength = 120; x.input.maxLength = 20000;
-      box.appendChild(form(p ? "글 수정" : "새 글", [t, x], p ? "저장" : "올리기", function (bad) {
-        if (!t.input.value.trim() || !x.input.value.trim()) return bad("제목과 내용을 모두 써 주세요.");
-        call("prompt_save", { token: token, post_id: p ? p.id : null, post_title: t.input.value, post_body: x.input.value }).then(function (r) {
+      var shots = p ? sorted(p).map(function (m) { return { id: m.id, w: m.w, h: m.h }; }) : [], busy = 0;
+      var ph = el("div", "pmb-field"), strip = el("div", "pmb-strip"), info = el("p", "pmb-info"), inp = el("input"), pickB = btn("", "사진 고르기", function () { inp.click(); });
+      inp.type = "file"; inp.accept = "image/*"; inp.multiple = true; inp.hidden = true; info.setAttribute("role", "status");
+      ph.appendChild(el("span", "", "사진 (6장까지)")); ph.appendChild(strip); ph.appendChild(pickB); ph.appendChild(inp); ph.appendChild(info);
+      var tell = function (extra) {
+        var add = shots.filter(function (s) { return s.data; }), kb = Math.round(add.reduce(function (n, s) { return n + s.size; }, 0) / 1024);
+        info.textContent = (busy ? "사진을 줄이는 중이에요. " : "") + (extra ? extra + " " : "") + (add.length ? "새 사진 " + add.length + "장, 메타값을 지우고 " + kb + "KB로 줄였어요." : "메타값은 자동으로 지워지고 용량도 줄어요.");
+        pickB.disabled = busy > 0 || shots.length >= MOST;
+      };
+      var show = function () {
+        strip.textContent = "";
+        shots.forEach(function (s, n) {
+          var f = el("figure"), im = s.data ? el("img") : pic(s, "사진 " + (n + 1)); if (s.data) { im.alt = "새 사진 " + (n + 1); im.src = src(s); }
+          var x_ = btn("", "×", function () { shots.splice(shots.indexOf(s), 1); show(); }); x_.setAttribute("aria-label", "사진 " + (n + 1) + " 빼기");
+          f.appendChild(im); f.appendChild(x_); strip.appendChild(f);
+        });
+        tell();
+      };
+      inp.addEventListener("change", function () {
+        var fs = Array.prototype.slice.call(inp.files), room = MOST - shots.length, over = fs.length > room, bad = 0; inp.value = "";
+        fs = fs.slice(0, room); busy = fs.length; tell();
+        fs.reduce(function (q, f) { return q.then(function () { return shrink(f); }).then(function (s) { shots.push(s); }, function () { bad++; }).then(function () { busy--; }); }, Promise.resolve())
+          .then(function () { show(); if (over || bad) tell((over ? "6장까지만 넣었어요. " : "") + (bad ? bad + "장은 열 수 없는 사진이라 뺐어요." : "")); });
+      });
+      show();
+      box.appendChild(form(p ? "글 수정" : "새 글", [t, x, ph], p ? "저장" : "올리기", function (bad) {
+        if (busy) return bad("사진을 줄이고 있어요. 잠깐만 기다려 주세요.");
+        if (!t.input.value.trim() || (!x.input.value.trim() && !shots.length)) return bad("제목을 쓰고, 내용이나 사진을 넣어 주세요.");
+        call("prompt_post", { token: token, post_id: p ? p.id : null, post_title: t.input.value, post_body: x.input.value,
+          keep_images: shots.filter(function (s) { return s.id; }).map(function (s) { return s.id; }),
+          new_images: shots.filter(function (s) { return s.data; }).map(function (s) { return { mime: s.mime, data: s.data, w: s.w, h: s.h }; }) }).then(function (r) {
           if (!r.ok) return bad(r.error === "session" ? "로그인이 풀렸어요. 내용을 복사해 두고 다시 로그인해 주세요." : words[r.error] || words.net);
-          if (p) posts = (posts || []).map(function (q) { return q.id === p.id ? r.post : q; }); else posts = [r.post].concat(posts || []);
-          note = p ? "저장했어요." : "올렸어요."; go("list");
+          note = p ? "저장했어요." : "올렸어요."; view = "list"; posts = null; go("list"); load();
         });
       })); return;
     }
     if (token) { var bar = el("div", "pmb-bar"); bar.appendChild(btn("pmb-main", "글쓰기", function () { editing = null; go("edit"); })); bar.appendChild(btn("", "로그아웃", function () { call("prompt_logout", { token: token }); keep(null); draw(); })); box.appendChild(bar); }
-    if (note) { var n = el("p", "pmb-note", note); n.setAttribute("role", "status"); box.appendChild(n); note = ""; }
+    if (note) { var n = el("p", "pmb-note", note); n.setAttribute("role", "status"); box.appendChild(n); if (posts) note = ""; }
     if (posts === null) box.appendChild(el("p", "pmb-note", "불러오는 중이에요."));
     else if (posts === false) {
       var here = /claude/i.test(location.hostname);
@@ -632,4 +718,29 @@
   }
   function open() { if (location.hash === "#prompt") { if (view === "list") draw(); load(); } }
   window.addEventListener("hashchange", open); open();
+})();
+
+/* nosave: pictures can't be saved, and say so */
+(function () {
+  var PIC = "img, canvas, .cover, .yp, .lb-card, .pmb-pics, .cc-ph", pop = null, hide = 0, hold = 0, sx = 0, sy = 0, quiet = 0;
+  function say() {
+    if (!pop) { pop = document.createElement("div"); pop.className = "nosave"; pop.setAttribute("role", "alert"); document.body.appendChild(pop); pop.addEventListener("click", close); }
+    pop.textContent = ""; var t = document.createElement("p"); t.textContent = "저장은 안 돼요, 공주님."; pop.appendChild(t);
+    pop.classList.add("on"); clearTimeout(hide); hide = setTimeout(close, 2200);
+  }
+  function close() { if (pop) pop.classList.remove("on"); }
+  function onPic(e) { var t = e.target; return t && t.closest && t.closest(PIC) && !t.closest("input, textarea, .pmb-strip button, .lb-x, .who a"); }
+  window.addEventListener("contextmenu", function (e) { if (onPic(e)) { e.preventDefault(); clearTimeout(hold); quiet = Date.now() + 700; say(); } }, true);
+  window.addEventListener("dragstart", function (e) { if (onPic(e)) { e.preventDefault(); say(); } }, true);
+  window.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && (e.key || "").toLowerCase() === "s") { e.preventDefault(); say(); } }, true);
+  /* iPhone gives no menu event: notice the long press itself */
+  window.addEventListener("touchstart", function (e) {
+    clearTimeout(hold); if (e.touches.length !== 1 || !onPic(e)) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    hold = setTimeout(function () { quiet = Date.now() + 4000; say(); }, 520);
+  }, { passive: true, capture: true });
+  window.addEventListener("touchmove", function (e) { var t = e.touches[0]; if (t && Math.abs(t.clientX - sx) + Math.abs(t.clientY - sy) > 12) clearTimeout(hold); }, { passive: true, capture: true });
+  ["touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, function () { clearTimeout(hold); if (quiet > Date.now()) quiet = Date.now() + 500; }, { passive: true, capture: true }); });
+  /* the finger lifting after a long press must not also open the picture */
+  window.addEventListener("click", function (e) { if (quiet > Date.now() && onPic(e)) { e.preventDefault(); e.stopPropagation(); } quiet = 0; }, true);
 })();
