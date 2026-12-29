@@ -149,10 +149,10 @@
     var iw = p.el.naturalWidth, ih = p.el.naturalHeight, s = Math.max(W / iw, H / ih);
     var bw = Math.round(iw * s), bh = Math.round(ih * s), k = sheet(bw, bh), g = k.getContext("2d");
     g.drawImage(p.el, 0, 0, bw, bh);
-    g.globalCompositeOperation = "saturation"; g.fillStyle = "#000"; g.globalAlpha = 0.82; g.fillRect(0, 0, bw, bh); g.globalAlpha = 1;
+    g.globalCompositeOperation = "saturation"; g.fillStyle = "#000"; g.globalAlpha = 0.6; g.fillRect(0, 0, bw, bh); g.globalAlpha = 1;
     var raw = sheet(bw, bh); raw.getContext("2d").drawImage(k, 0, 0);
-    g.globalCompositeOperation = "multiply"; g.globalAlpha = p.ink + 0.25; g.drawImage(raw, 0, 0); g.globalAlpha = 1;
-    p.red = side(k, "#ff4a60", "#1d0209"); p.cyan = side(k, "#86adf0", "#04102a"); p.width = bw; p.height = bh; p.done = true;
+    g.globalCompositeOperation = "multiply"; g.globalAlpha = p.ink + 0.15; g.drawImage(raw, 0, 0); g.globalAlpha = 1;
+    p.red = side(k, "#ff5f70", "#12030a"); p.cyan = side(k, "#b3c8ee", "#060c1c"); p.width = bw; p.height = bh; p.done = true;
   }
   function pick(n) {
     if (!ready(pics[n])) return false;
@@ -168,7 +168,7 @@
     if (!pick(pic)) pick(0);
     grain = sheet(180, 180);
     var gg = grain.getContext("2d"), d = gg.createImageData(180, 180);
-    for (var i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 34; }
+    for (var i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 20; }
     gg.putImageData(d, 0, 0);
     var l = sheet(4, Math.round(3 * D)), lg = l.getContext("2d");
     lg.fillStyle = "rgba(16,2,14,.15)"; lg.fillRect(0, 0, 4, Math.round(D)); lines = ctx.createPattern(l, "repeat");
@@ -193,6 +193,7 @@
     var list = reduce ? calm : shots, cut = false;
     if (!born) born = now;
     if (now - born > list[shot][0] * 1000) { shot = (shot + 1) % list.length; born = now; cut = true; }
+    if (cut) cut = list[shot][7] !== pic;
     if (list[shot][7] !== pic && !pick(list[shot][7])) { shot = 0; pick(0); }
     var q = list[shot], t = Math.min(1, (now - born) / (q[0] * 1000));
     t = t * t * (3 - 2 * t) * 0.6 + t * 0.4;
@@ -235,7 +236,7 @@
   }
   function shuffle() {
     cuts = [];
-    var n = 4 + Math.floor(Math.random() * 6);
+    var n = 3 + Math.floor(Math.random() * 3);
     for (var i = 0; i < n; i++) {
       var thin = Math.random() < 0.55;
       cuts.push({ y: Math.round(Math.random() * H), h: Math.round((thin ? 2 + Math.random() * 7 : 14 + Math.random() * 46) * D),
@@ -246,12 +247,7 @@
   function draw(now, on) {
     ctx.fillStyle = "#07080c"; ctx.fillRect(0, 0, W, H);
     photo((on ? 4.5 * power : 1.3) * D, 0);
-    if (on) { cuts.forEach(band); shards(Math.min(1, (end - now) / 260)); }
-    if (!reduce) { /* slow tracking band, like worn tape */
-      var ty = ((now / 7000) % 1.3 - 0.15) * H;
-      band({ y: Math.round(ty), h: Math.round(9 * D), x: 5 * D, s: 3.5 * D, c: "rgba(200,205,220,.12)" });
-    }
-    ctx.fillStyle = lines; ctx.fillRect(0, 0, W, H);
+    if (on) { cuts.forEach(band); shards(0.55 * (end - now) / 260); }
     var ox = reduce ? 0 : Math.floor(Math.random() * 180), oy = reduce ? 0 : Math.floor(Math.random() * 180);
     ctx.globalCompositeOperation = "overlay";
     for (var y = -oy; y < H; y += 180) for (var x = -ox; x < W; x += 180) ctx.drawImage(grain, x, y);
@@ -265,9 +261,9 @@
     if (!base && !build()) return;
     if (!next) next = now + 1200;
     var cut = aim(now);
-    if (cut || now > next) { /* reduced motion: one held, softer slip instead of jitter */
+    if (cut) { /* reduced motion: one held, softer slip instead of jitter */
       crack(); power = reduce ? 0.35 : 0.6 + Math.random() * 0.5;
-      end = now + (reduce ? 900 : 280 + Math.random() * 380);
+      end = now + (reduce ? 500 : 260);
       next = end + (reduce ? 5000 : 1500 + Math.random() * 2600);
       tick = 0;
     }
@@ -297,17 +293,17 @@
   function zap() {
     if (!holder) return;
     if (!zapper) { zapper = document.createElement("div"); zapper.className = "zap"; zapper.setAttribute("aria-hidden", "true"); holder.parentNode.appendChild(zapper); }
-    var n = 0, cols = ["#e11a3c", "#3d6fc4", "#07080c", "#e11a3c", "#f4f1ea", "#07080c"];
+    var n = 0, cols = ["#e11a3c", "#3d6fc4", "#f4f1ea"];
     clearInterval(zt);
     function bars() {
-      if (n++ > 3) { clearInterval(zt); zapper.innerHTML = ""; holder.style.transform = ""; holder.style.filter = ""; return; }
+      if (n++ > 1) { clearInterval(zt); zapper.innerHTML = ""; holder.style.transform = ""; holder.style.filter = ""; return; }
       var o = "";
-      for (var i = 0; i < (reduce ? 4 : 9); i++) {
+      for (var i = 0; i < 4; i++) {
         var w = 25 + Math.random() * 75;
-        o += '<i style="top:' + (Math.random() * 96).toFixed(1) + '%;left:' + (Math.random() * (100 - w)).toFixed(1) + '%;width:' + w.toFixed(1) + '%;height:' + (Math.random() < 0.6 ? 2 + Math.random() * 5 : 12 + Math.random() * 26).toFixed(0) + 'px;background:' + cols[Math.floor(Math.random() * cols.length)] + ';opacity:' + (0.35 + Math.random() * 0.45).toFixed(2) + '"></i>';
+        o += '<i style="top:' + (Math.random() * 96).toFixed(1) + '%;left:' + (Math.random() * (100 - w)).toFixed(1) + '%;width:' + w.toFixed(1) + '%;height:' + (1 + Math.random() * 3).toFixed(0) + 'px;background:' + cols[Math.floor(Math.random() * cols.length)] + ';opacity:' + (0.35 + Math.random() * 0.45).toFixed(2) + '"></i>';
       }
       if (!reduce || n === 1) zapper.innerHTML = o;
-      if (!reduce) { var x = (Math.random() - 0.5) * 22; holder.style.transform = "translateX(" + x.toFixed(1) + "px) skewX(" + (x / 9).toFixed(1) + "deg)"; holder.style.filter = "drop-shadow(5px 0 0 rgba(225,26,60,.7)) drop-shadow(-5px 0 0 rgba(61,111,196,.7))"; }
+      if (!reduce) { var x = (Math.random() - 0.5) * 10; holder.style.transform = "translateX(" + x.toFixed(1) + "px) skewX(" + (x / 9).toFixed(1) + "deg)"; holder.style.filter = "none"; }
     }
     bars(); zt = setInterval(bars, 65);
   }
