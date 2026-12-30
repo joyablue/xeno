@@ -162,3 +162,9 @@ body,.sky,.splash,.app{background:var(--void);color:var(--ink)}
 .pmb-kind label span{display:grid;place-items:center;min-height:46px;border:1px solid #3b404c;border-radius:4px;color:var(--bone);font-size:15px}
 .pmb-kind input:checked+span{background:var(--hot);border-color:var(--hot);font-weight:700}
 .pmb-kind input:focus-visible+span{outline:2px solid var(--hot-text);outline-offset:2px}
+
+/* three previews in a row */
+.pmb-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
+.pmb-tile b{margin-top:6px;font-size:13px}
+.pmb-thumb i{right:5px;bottom:5px;padding:2px 7px;font-size:11.5px}
+.pmb-thumb em{font-size:12.5px}
