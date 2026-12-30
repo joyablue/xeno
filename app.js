@@ -615,7 +615,7 @@
   function sorted(p) { return (p.prompt_images || []).slice().sort(function (x, y) { return x.pos - y.pos; }); }
   function load() {
     if (loading) return; loading = true;
-    fetch(URL_ + "prompts?select=id,title,body,created_at,prompt_images(id,pos,w,h)&order=created_at.desc&limit=200", { headers: { apikey: KEY } })
+    fetch(URL_ + "prompts?select=id,title,body,category,created_at,prompt_images(id,pos,w,h)&order=created_at.desc&limit=200", { headers: { apikey: KEY } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) { posts = d; loading = false; if (view === "list") draw(); }, function () { loading = false; if (!posts) posts = false; if (view === "list") draw(); });
   }
@@ -627,7 +627,15 @@
   var NONE = "-"; /* stored when a post has no title */
   function day(t) { var d = new Date(t); return d.getFullYear() + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + ("0" + d.getDate()).slice(-2); }
   function which() { var m = /^#prompt-(\d+)$/.exec(location.hash); return m ? +m[1] : 0; }
-  var spotY = 0;
+  var spotY = 0, CATS = [["outfit", "옷"], ["pose", "포즈"]], cat = "all";
+  function cats() {
+    var row = el("div", "cs pmb-cats"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "카테고리");
+    [["all", "전체"]].concat(CATS).forEach(function (k) {
+      var b = el("button", "", k[1]); b.type = "button"; b.setAttribute("aria-selected", cat === k[0] ? "true" : "false"); b.setAttribute("aria-pressed", cat === k[0] ? "true" : "false");
+      b.addEventListener("click", function () { cat = k[0]; draw(); var on = box.querySelector(".pmb-cats [aria-pressed=true]"); if (on) on.focus({ preventScroll: true }); }); row.appendChild(b);
+    });
+    return row;
+  }
   function tile(p) {
     var ms = sorted(p), named = p.title !== NONE, t = el("a", "pmb-tile"); t.href = "#prompt-" + p.id;
     var f = el("span", "pmb-thumb");
@@ -692,6 +700,8 @@
     if (view === "edit") {
       var p = editing, t = field("제목 (안 써도 돼요)", "text", "title", p && p.title !== NONE ? p.title : "", "off"), x = field("프롬프트", "area", "body", p ? p.body : "", "off");
       t.input.maxLength = 120; x.input.maxLength = 20000;
+      var kind = p ? p.category : cat === "all" ? "outfit" : cat, ck = el("fieldset", "pmb-field pmb-kind"); ck.appendChild(el("legend", "", "카테고리"));
+      CATS.forEach(function (k) { var l = el("label"), i = el("input"); i.type = "radio"; i.name = "category"; i.value = k[0]; i.checked = kind === k[0]; i.addEventListener("change", function () { kind = k[0]; }); l.appendChild(i); l.appendChild(el("span", "", k[1])); ck.appendChild(l); });
       var shots = p ? sorted(p).map(function (m) { return { id: m.id, w: m.w, h: m.h }; }) : [], busy = 0;
       var ph = el("div", "pmb-field"), strip = el("div", "pmb-strip"), info = el("p", "pmb-info"), inp = el("input"), pickB = btn("", "사진 고르기", function () { inp.click(); });
       inp.type = "file"; inp.accept = "image/*"; inp.multiple = true; inp.hidden = true; info.setAttribute("role", "status");
@@ -717,14 +727,14 @@
           .then(function () { show(); if (over || bad) tell((over ? "6장까지만 넣었어요. " : "") + (bad ? bad + "장은 열 수 없는 사진이라 뺐어요." : "")); });
       });
       show();
-      box.appendChild(form(p ? "글 수정" : "새 글", [t, x, ph], p ? "저장" : "올리기", function (bad) {
+      box.appendChild(form(p ? "글 수정" : "새 글", [ck, t, x, ph], p ? "저장" : "올리기", function (bad) {
         if (busy) return bad("사진을 줄이고 있어요. 잠깐만 기다려 주세요.");
         if (!x.input.value.trim() && !shots.length) return bad("프롬프트나 사진을 넣어 주세요.");
-        call("prompt_post", { token: token, post_id: p ? p.id : null, post_title: t.input.value.trim() || NONE, post_body: x.input.value,
+        call("prompt_post", { token: token, post_id: p ? p.id : null, post_title: t.input.value.trim() || NONE, post_body: x.input.value, post_category: kind,
           keep_images: shots.filter(function (s) { return s.id; }).map(function (s) { return s.id; }),
           new_images: shots.filter(function (s) { return s.data; }).map(function (s) { return { mime: s.mime, data: s.data, w: s.w, h: s.h }; }) }).then(function (r) {
           if (!r.ok) return bad(r.error === "session" ? "로그인이 풀렸어요. 내용을 복사해 두고 다시 로그인해 주세요." : words[r.error] || words.net);
-          note = p ? "저장했어요." : "올렸어요."; view = "list"; posts = null; go("list"); load();
+          note = p ? "저장했어요." : "올렸어요."; view = "list"; if (cat !== "all") cat = kind; posts = null; go("list"); load();
         });
       })); return;
     }
@@ -745,7 +755,12 @@
       box.appendChild(el("p", "pmb-note", here ? "이 미리보기에서는 글을 불러올 수 없어요. GitHub에 올린 사이트에서 열면 보여요." : "글을 불러오지 못했어요."));
       if (!here) box.appendChild(btn("pmb-again", "다시 불러오기", function () { posts = null; draw(); load(); }));
     } else if (!posts.length) box.appendChild(el("p", "pmb-note", "아직 올린 프롬프트가 없어요."));
-    else { var grid = el("div", "pmb-grid"); posts.forEach(function (q) { grid.appendChild(tile(q)); }); box.appendChild(grid); }
+    else {
+      box.appendChild(cats());
+      var seen = posts.filter(function (q) { return cat === "all" || q.category === cat; }), grid = el("div", "pmb-grid");
+      seen.forEach(function (q) { grid.appendChild(tile(q)); });
+      box.appendChild(seen.length ? grid : el("p", "pmb-note", "이 카테고리에는 아직 글이 없어요."));
+    }
   }
   /* the page title is the way in */
   document.getElementById("pmt").addEventListener("click", function () { if (!token) go(view === "list" ? "login" : "list"); });
