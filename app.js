@@ -149,10 +149,10 @@
     var iw = p.el.naturalWidth, ih = p.el.naturalHeight, s = Math.max(W / iw, H / ih);
     var bw = Math.round(iw * s), bh = Math.round(ih * s), k = sheet(bw, bh), g = k.getContext("2d");
     g.drawImage(p.el, 0, 0, bw, bh);
-    g.globalCompositeOperation = "saturation"; g.fillStyle = "#000"; g.globalAlpha = 0.6; g.fillRect(0, 0, bw, bh); g.globalAlpha = 1;
+    g.globalCompositeOperation = "saturation"; g.fillStyle = "#000"; g.globalAlpha = 0.96; g.fillRect(0, 0, bw, bh); g.globalAlpha = 1;
     var raw = sheet(bw, bh); raw.getContext("2d").drawImage(k, 0, 0);
     g.globalCompositeOperation = "multiply"; g.globalAlpha = p.ink + 0.15; g.drawImage(raw, 0, 0); g.globalAlpha = 1;
-    p.red = side(k, "#ff5f70", "#12030a"); p.cyan = side(k, "#b3c8ee", "#060c1c"); p.width = bw; p.height = bh; p.done = true;
+    p.red = side(k, "#ff5f70", "#12030a"); p.cyan = side(k, "#efe6e2", "#0b0809"); p.width = bw; p.height = bh; p.done = true;
   }
   function pick(n) {
     if (!ready(pics[n])) return false;
@@ -241,7 +241,7 @@
       var thin = Math.random() < 0.55;
       cuts.push({ y: Math.round(Math.random() * H), h: Math.round((thin ? 2 + Math.random() * 7 : 14 + Math.random() * 46) * D),
         x: (Math.random() - 0.5) * 56 * D * power, s: (3 + Math.random() * 9) * D * power,
-        c: Math.random() < 0.28 ? (Math.random() < 0.5 ? "rgba(225,26,60,.3)" : "rgba(60,110,210,.3)") : "" });
+        c: Math.random() < 0.28 ? (Math.random() < 0.5 ? "rgba(225,26,60,.3)" : "rgba(120,6,24,.35)") : "" });
     }
   }
   function draw(now, on) {
@@ -273,7 +273,7 @@
       nm.classList.toggle("gl", on);
       if (on && tick !== seen) { seen = tick; ["--a", "--b", "--c"].forEach(function (k) { nm.style.setProperty(k, Math.round(Math.random() * 70) + "%"); }); nm.style.setProperty("--x", ((Math.random() < 0.5 ? -1 : 1) * (reduce ? 2 : 5 + Math.random() * 9)).toFixed(1) + "px"); }
     }
-    loose = document.documentElement.classList.contains("run");
+    loose = true;
     draw(now, on);
   }
   window.addEventListener("resize", function () { if (Math.round(c.clientWidth * D) !== W || Math.round(c.clientHeight * D) !== H) reset(); });
@@ -293,7 +293,7 @@
   function zap() {
     if (!holder) return;
     if (!zapper) { zapper = document.createElement("div"); zapper.className = "zap"; zapper.setAttribute("aria-hidden", "true"); holder.parentNode.appendChild(zapper); }
-    var n = 0, cols = ["#e11a3c", "#3d6fc4", "#f4f1ea"];
+    var n = 0, cols = ["#e11a3c", "#8d0f26", "#f4f1ea"];
     clearInterval(zt);
     function bars() {
       if (n++ > 1) { clearInterval(zt); zapper.innerHTML = ""; holder.style.transform = ""; holder.style.filter = ""; return; }

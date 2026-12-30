@@ -1,12 +1,11 @@
-/* NO BRAKES, quiet version: black, one accent (blue at rest, red while the music plays), one loud thing: the name.
+/* NO BRAKES, quiet version: black, one accent (red), one loud thing: the name.
    Remove this file's link to go back. */
 :root{
   --void:#08090c;--coal:#121419;--bone:#f2f0eb;--ash:#9a9fab;--line:#23262e;
-  --hot:#5b8be0;--hot-text:#8fb2f2;--glow:rgba(52,98,180,.30);
+  --hot:#e5203f;--hot-text:#ff6478;--glow:rgba(200,20,52,.30);
   --ink:var(--bone);--sub:var(--ash);--mute:#7f8593;--hair:var(--line);--card:var(--coal);--yellow:var(--hot);--accent:var(--hot-text);
   --hit:"Anton","Black Han Sans","Noto Sans KR",sans-serif;
 }
-:root.run{--hot:#e5203f;--hot-text:#ff6478;--glow:rgba(200,20,52,.30)}
 html{color-scheme:dark;background:var(--void)}
 body,.sky,.splash,.app{background:var(--void);color:var(--ink)}
 #rain{display:none}
@@ -129,3 +128,21 @@ body,.sky,.splash,.app{background:var(--void);color:var(--ink)}
 
 /* keep the top bar clear of whatever scrolls under it */
 .app::before{content:"";position:absolute;z-index:5;inset:0 0 auto;height:86px;pointer-events:none;background:linear-gradient(to bottom,rgba(8,9,12,.94) 34%,rgba(8,9,12,.6) 66%,transparent)}
+
+/* menu words crackle by themselves, each on its own clock */
+.stat span{position:relative;animation:jit var(--c) steps(1) var(--w) infinite}
+.stat span::before,.stat span::after{content:attr(data-t);position:absolute;top:0;bottom:0;left:-24px;right:-24px;padding:0 24px;background:var(--void);opacity:0;pointer-events:none;white-space:nowrap}
+.stat span::before{animation:cutA var(--c) steps(1) var(--w) infinite}
+.stat span::after{animation:cutB var(--c) steps(1) var(--w) infinite}
+.stat[data-go="chars"]{--c:4.1s;--w:-.6s}.stat[data-go="field"]{--c:3.3s;--w:-2.1s}.stat[data-go="dislike"]{--c:4.7s;--w:-3.4s}a.stat{--c:3.7s;--w:-1.2s}.stat[data-go="prompt"]{--c:5.1s;--w:-2.7s}
+@keyframes cutA{0%,100%{opacity:0}
+ 30%{opacity:1;clip-path:inset(18% 0 66% 0);transform:translateX(-9px)}32%{opacity:1;clip-path:inset(58% 0 30% 0);transform:translateX(7px)}34%{opacity:0}
+ 78%{opacity:1;clip-path:inset(12% 0 62% 0);transform:translateX(14px)}80.500%{opacity:1;clip-path:inset(44% 0 40% 0);transform:translateX(-16px)}83%{opacity:1;clip-path:inset(24% 0 58% 0);transform:translateX(6px)}85.500%{opacity:1;clip-path:inset(66% 0 16% 0);transform:translateX(-8px)}88%{opacity:0}}
+@keyframes cutB{0%,100%{opacity:0}
+ 31%{opacity:1;clip-path:inset(74% 0 14% 0);transform:translateX(8px);color:var(--hot);-webkit-text-stroke-color:var(--hot)}33%{opacity:0}
+ 78%{opacity:1;clip-path:inset(60% 0 22% 0);transform:translateX(-12px);color:var(--hot);-webkit-text-stroke-color:var(--hot)}80.500%{opacity:1;clip-path:inset(72% 0 12% 0);transform:translateX(18px);color:var(--bone)}83%{opacity:1;clip-path:inset(48% 0 42% 0);transform:translateX(-10px);color:var(--hot);-webkit-text-stroke-color:var(--hot)}85.500%{opacity:0}}
+@keyframes jit{0%,100%{transform:none}30%{transform:translateX(2px)}32%{transform:none}78%{transform:translateX(-3px)}80.500%{transform:translateX(3px)}83%{transform:translateX(-2px)}85.500%{transform:none}}
+@media (prefers-reduced-motion:reduce){
+ .stat span{animation:jit var(--c) steps(1) var(--w) infinite!important}
+ .stat span::before{animation:cutA var(--c) steps(1) var(--w) infinite!important}
+ .stat span::after{animation:cutB var(--c) steps(1) var(--w) infinite!important}}
